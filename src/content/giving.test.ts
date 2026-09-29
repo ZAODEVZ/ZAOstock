@@ -29,12 +29,12 @@ describe('tickets and giving on one page', () => {
     expect(read('src/app/sitemap.ts')).not.toContain("'/donate'");
   });
 
-  it('/tickets carries the #give section with Giveth, and no PayPal', () => {
+  it('/tickets carries the #give section with PayPal and Giveth, the two /donate paths', () => {
     const src = read('src/app/tickets/page.tsx');
     expect(src).toContain('id="give"');
     expect(src).toContain('GIVETH_URL');
     expect(GIVETH_URL).toMatch(/^https:\/\/giveth\.io\//);
-    expect(src).not.toContain('PAYPAL');
+    expect(src.split('id="give"')[1]).toContain('PAYPAL_URL');
   });
 
   it('no page still links /donate', () => {

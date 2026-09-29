@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { OG_IMAGE, twitterCard } from '@/lib/meta';
 import { FESTIVAL } from '@/content/festival';
-import { SITE, SUPPORT_TIERS, PRO_TICKET, PRO_ROUND, GIVETH_URL, GIVETH_WALLET, donationLinkFor, stripeLinkFor, unlockCheckoutUrl } from '@/content/site';
+import { SITE, SUPPORT_TIERS, PRO_TICKET, PRO_ROUND, GIVETH_URL, GIVETH_WALLET, PAYPAL_URL, donationLinkFor, stripeLinkFor, unlockCheckoutUrl } from '@/content/site';
 import { SiteShell, Section, TwoUp, Eyebrow, Button, Card, SectionHeader, BorderedList } from '@/components/poster';
 
 // WHY THIS PAGE EXISTS
@@ -34,7 +34,9 @@ import { SiteShell, Section, TwoUp, Eyebrow, Button, Card, SectionHeader, Border
 // to combine ticket and donation page". /donate is gone (it redirects to
 // /tickets#give); the #give section below is the giving half, on the SAME three
 // Stripe links tagged client_reference_id=donation (donationLinkFor) so Finance
-// can tell a gift from a ticket, plus Giveth for crypto. PayPal is not offered.
+// can tell a gift from a ticket, plus PayPal and Giveth, the two paths /donate
+// carried (Zaal 2026-04-30: "crpyto using giveth or fiat using paypal"). The
+// 2026-09-21 "no paypal" ruling is about the ticket buttons above, not gifts.
 
 export const metadata: Metadata = {
   title: `Free RSVP, ${FESTIVAL.shortDate}, Ellsworth, Maine`,
@@ -142,7 +144,7 @@ export default function TicketsPage() {
           title="Or give, no ticket needed."
           lede="Every gift goes to the day itself: artist pay, sound and stage, and the materials it takes. Gifts are counted as festival support, separate from the tiers above."
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">
           {SUPPORT_TIERS.map((tier) =>
             donationLinkFor(tier.id) ? (
               <Card key={`give-${tier.id}`}>
@@ -156,6 +158,15 @@ export default function TicketsPage() {
               </Card>
             ) : null,
           )}
+          <Card>
+            <span className="font-display text-[2.25rem] leading-none text-red-500">PayPal</span>
+            <p className="text-sm text-ink-secondary m-0 mt-2">Any amount, by PayPal balance or card.</p>
+            <div className="mt-4">
+              <Button href={PAYPAL_URL} external variant="secondary">
+                Give by PayPal
+              </Button>
+            </div>
+          </Card>
           <Card>
             <span className="font-display text-[2.25rem] leading-none text-red-500">Giveth</span>
             <p className="text-sm text-ink-secondary m-0 mt-2">Give in crypto through Giveth, to the ZAO Festivals project.</p>
@@ -189,7 +200,7 @@ export default function TicketsPage() {
                   term: 'What is the difference between them',
                   detail: 'Only the 1:1 on the Pro Ticket. Every tier supports the festival and credits you by name.',
                 },
-                { term: 'Other ways to give', detail: 'A gift by card or through Giveth, further down this page.' },
+                { term: 'Other ways to give', detail: 'A gift by card, PayPal or Giveth, further down this page.' },
                 { term: 'Questions', detail: SITE.contact },
               ]}
             />

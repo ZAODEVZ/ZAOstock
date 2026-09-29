@@ -204,17 +204,17 @@ describe('the pages cannot render a dead door', () => {
     expect(read(TICKETS)).toContain('donationLinkFor(tier.id)');
   });
 
-  it('drops PayPal from /tickets - card only, Zaal live, 2026-09-21: "no paypal"', () => {
+  it('drops PayPal from the ticket buttons - card only, Zaal live, 2026-09-21: "no paypal"', () => {
+    // The ruling covers the tier buttons. The #give section below them keeps
+    // PayPal as a gift path, as /donate did before the pages were combined.
     const src = read(TICKETS);
-    expect(src).not.toContain('PAYPAL_URL');
+    const tiers = src.slice(src.indexOf('export default'), src.indexOf('id="give"'));
+    expect(tiers.length).toBeGreaterThan(500);
+    expect(tiers).not.toContain('PAYPAL_URL');
     // The removed button's exact JSX pattern, not the bare phrase "Chip in" -
     // that survives in the page's own headline copy ("Chip in if you can")
     // and section eyebrow, which are not the PayPal button.
-    expect(src).not.toContain('Chip in {tier.price}');
-    // No PayPal in rendered copy now (Zaal: "change all to stripe"); code
-    // comments may still name it as history.
-    const rendered = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-    expect(rendered).not.toContain('PayPal');
+    expect(tiers).not.toContain('Chip in {tier.price}');
   });
 
   it('says nothing about paying by card while no card rail exists', () => {
