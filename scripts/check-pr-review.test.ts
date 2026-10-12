@@ -236,7 +236,7 @@ describe('isEntrypoint - the gate runs however it is invoked', () => {
     // running the tests is not handed over to; this must exercise the script.
     const home = path.join(root, 'home');
     mkdirSync(home);
-    const env = { PATH: [path.dirname(process.execPath), '/usr/bin', '/bin'].join(path.delimiter), HOME: home } as NodeJS.ProcessEnv;
+    const env = { PATH: [path.dirname(process.execPath), '/usr/bin', '/bin'].join(path.delimiter), HOME: home, NODE_ENV: 'test' } as NodeJS.ProcessEnv;
     const r = spawnSync(process.execPath, [link], { cwd: root, encoding: 'utf8', env });
     // main() ran if it printed its own header; silence is the bug.
     expect(r.stdout).toContain('[check-pr-review]');
