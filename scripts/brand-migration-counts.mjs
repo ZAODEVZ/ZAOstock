@@ -13,8 +13,8 @@
  *   .tsx files in src/          96 -> 102
  *   files carrying brand colour 77 of 96 -> 34 of 102
  *   hardcoded brand hexes      1,067 -> 420
- *   light-on-dark utilities    1,297 -> 562
- *   total edit sites            ~2,364 -> 982
+ *   light-on-dark utilities    1,297 -> 597
+ *   total edit sites            ~2,364 -> 1,017
  *   files using the CSS vars        1 -> 0
  *
  * The document's central argument is the public/internal split - "605 of the
@@ -25,8 +25,11 @@
  * is now a plan pointed at a seam that no longer exists.
  *
  * USAGE
- *   node scripts/brand-migration-counts.mjs        # print, exit 0
+ *   node scripts/brand-migration-counts.mjs        # print; exit 0 if the doc agrees, 1 if not
  *   npm run brand:counts                           # same
+ *
+ *   BRAND_MIGRATION_DOC=<path> points it at another copy of the doc, which is
+ *   how its test proves the exit code without editing the real one.
  *
  * Read-only. Counts source text; it does not touch, rewrite or migrate
  * anything. Exits 1 only if the document's table and this file disagree, which
@@ -39,7 +42,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
-const DOC = path.join(ROOT, 'docs/BRAND-MIGRATION.md');
+const DOC = process.env.BRAND_MIGRATION_DOC || path.join(ROOT, 'docs/BRAND-MIGRATION.md');
 
 // A hardcoded brand colour, as a Tailwind arbitrary value: bg-[#0a1628].
 // Deliberately narrow. A hex inside a comment, or in a non-Tailwind context,
@@ -164,6 +167,8 @@ if (stale.length === 0) {
   console.log('\n  docs/BRAND-MIGRATION.md agrees with the tree on every row.');
 } else {
   console.log(`\n  ${stale.length} of ${rows.length} rows in docs/BRAND-MIGRATION.md are stale.`);
-  console.log('  That file says these were measured 2026-08-22; the table above is what they are now.');
+  console.log('  Update the last column of its table to the figures above.');
 }
-process.exit(0);
+// The header promises exit 1 on drift, and a check that prints STALE and
+// exits 0 is one nobody's CI can act on.
+process.exit(stale.length === 0 ? 0 : 1);

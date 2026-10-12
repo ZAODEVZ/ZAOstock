@@ -29,10 +29,10 @@ as a mistake rather than a transition.
 **This was not a colour swap. It was a polarity inversion, and the codebase had
 no token layer to absorb it.** Most of that is now behind us.
 
-| | Measured 2026-08-22 | Measured now |
+| | Measured 2026-08-22 | Measured 2026-10-12 |
 |---|---|---|
-| `.tsx` files in `src/` | 96 | 102 |
-| Files carrying brand colour | 77 of 96 | **34 of 102** |
+| `.tsx` files in `src/` | 96 | 109 |
+| Files carrying brand colour | 77 of 96 | **34 of 109** |
 | Hardcoded brand hexes | 1,067 | **420** |
 | Light-on-dark utilities that break on a paper ground | 1,297 | **597** |
 | **Total edit sites** | ~2,364 | **~1,017** |
@@ -87,9 +87,9 @@ shift - it inverted.
 
 | Surface | Files | Hexes | Notes |
 |---|---|---|---|
-| **Public site** (`src/app/**`, outside `/team`) | 47 | **0** | On tokens by name. Nothing left to migrate |
+| **Public site** (`src/app/**`, outside `/team`) | 49 | **0** | On tokens by name. Nothing left to migrate |
 | **Team dashboard** (`src/app/team/*`) | 42 | **420** | Internal. Nobody outside the team sees it |
-| Other brand surfaces | - | - | `src/app/icon.svg`, `src/app/opengraph-image.tsx` |
+| Other brand surfaces | - | - | `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico` |
 
 The original claim was "605 of the 1,067 hexes are on surfaces anyone outside
 the team will ever look at. The dashboard can stay navy indefinitely without
