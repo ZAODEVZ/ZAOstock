@@ -2,13 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { OG_IMAGE } from '@/lib/meta';
 import { FESTIVAL } from '@/content/festival';
-import { LINEUP_NAMES, displayName } from '@/content/site';
+import { LINEUP_NAMES, displayName, SOCIALS } from '@/content/site';
 import { PRESS, RADIO, NEWSLETTER, STAR_977_URL, embedsFor, NO_SOCIALS } from '@/content/media';
 import { getRosterArtists, slugify } from '@/lib/artists';
 import { getFallbackLineup } from '@/lib/lineup-fallback';
 import { parseSocials } from '@/lib/socials';
 import { SiteShell, Section, Eyebrow, Card } from '@/components/poster';
+import { RadioPlayer } from '@/components/RadioPlayer';
+import { ReplayPlayer } from '@/components/ReplayPlayer';
+import { replayPartsPhrase } from '@/content/replay';
 
+// PAST TENSE, 2026-10-04: the festival happened; the acts are listed as the ones
+// on the bill.
+//
 // /media - what has been written about ZAOstock, and where to follow each act.
 // Content lives in src/content/media.ts (press, embeds) and
 // src/content/zao-media.ts (The ZAO's own newsletter editions). Each act's
@@ -18,7 +24,7 @@ import { SiteShell, Section, Eyebrow, Card } from '@/components/poster';
 export const dynamic = 'force-dynamic';
 
 const TITLE = 'Media and socials';
-const DESCRIPTION = `Press coverage of ZAOstock and where to follow all ${LINEUP_NAMES.length} acts before ${FESTIVAL.dateLabel} in ${FESTIVAL.city}.`;
+const DESCRIPTION = `Press coverage of ZAOstock and where to follow all ${LINEUP_NAMES.length} acts on the ${FESTIVAL.dateLabel} bill in ${FESTIVAL.city}.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,7 +56,7 @@ export default async function MediaPage() {
             Media and socials.
           </h1>
           <p className="text-lg text-ink-secondary measure m-0">
-            Everything written, aired and published about ZAOstock, and where to follow each act before they play the {FESTIVAL.venue}.
+            Everything written, aired and published about ZAOstock, and where to follow each act on the {FESTIVAL.venue} bill.
           </p>
         </div>
       </Section>
@@ -83,14 +89,18 @@ export default async function MediaPage() {
           </a>
           , our local radio partner.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[760px]">
+        <div className="flex flex-col gap-3 max-w-[760px]">
           {RADIO.map((r) => (
-            <Card key={r.src}>
-              <p className="text-sm font-bold text-ink-950 m-0 mb-2">{r.title}</p>
-              <audio src={r.src} controls preload="none" className="w-full" />
-              <p className="text-xs text-ink-muted m-0 mt-2">{r.detail}</p>
-            </Card>
+            <RadioPlayer key={r.src} src={r.src} title={r.title} detail={r.detail} seconds={r.seconds} />
           ))}
+        </div>
+      </Section>
+
+      <Section id="replay">
+        <Eyebrow className="mb-3">The festival, recorded</Eyebrow>
+        <p className="text-sm text-ink-secondary m-0 mb-3 max-w-[760px]">The full 3 October stream from the parklet stage, {replayPartsPhrase()}.</p>
+        <div className="max-w-[760px]">
+          <ReplayPlayer />
         </div>
       </Section>
 
@@ -102,6 +112,19 @@ export default async function MediaPage() {
               <span className="font-mono text-xs text-ink-muted mr-2">{fmtDate(m.date)}</span>
               <a href={m.url} target="_blank" rel="noopener noreferrer" className="font-bold text-ink-950 underline hover:no-underline">
                 {m.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section>
+        <Eyebrow className="mb-3">Follow The ZAO</Eyebrow>
+        <ul className="list-none m-0 p-0 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-[760px]">
+          {SOCIALS.map((s) => (
+            <li key={s.href}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-ink-950 underline hover:no-underline">
+                {s.label}
               </a>
             </li>
           ))}
@@ -144,9 +167,9 @@ export default async function MediaPage() {
                     ))}
                   </ul>
                 ) : NO_SOCIALS.includes(name) ? (
-                  <p className="text-sm text-ink-muted m-0 mt-3">No socials. Catch the set live on Franklin Street.</p>
+                  <p className="text-sm text-ink-muted m-0 mt-3">No socials.</p>
                 ) : (
-                  <p className="text-sm text-ink-muted m-0 mt-3">Links coming soon. Meet them on Franklin Street.</p>
+                  <p className="text-sm text-ink-muted m-0 mt-3">No links on file yet.</p>
                 )}
               </Card>
             );

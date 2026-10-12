@@ -39,21 +39,37 @@ export const PRESS: readonly PressItem[] = [
  * the star 97.7 interview". The 30-second spot ran on Star 97.7 from 21 Sep
  * to 2 Oct (vault projects/zaostock-star-977-radio-commercial-2026-09-17.md).
  */
-export type RadioItem = { title: string; detail: string; src: string };
+/** session = Zaal on air (shown on the homepage too); spot = the 30-second ad. */
+/** seconds = the file's length from ffprobe, so the player shows it before anything loads. */
+export type RadioItem = { title: string; detail: string; src: string; kind: 'session' | 'spot'; seconds: number };
 
 /** The station's own site, linked from the radio cards (a signed media partner). */
 export const STAR_977_URL = 'https://star977fm.com/';
 
 export const RADIO: readonly RadioItem[] = [
   {
+    // Zaal, 2026-10-01 (relayed by the orchestration seat): station Star 97.7,
+    // also streamed on Twitch (VOD https://www.twitch.tv/videos/2888849470);
+    // file from his Downloads, "Zaostock Update 10-1.mp3", 6:19.
+    title: 'Zaal on Star 97.7, 1 October 2026',
+    detail: 'A festival update live on air, two days out. 6:19.',
+    src: '/brand/audio/zaostock-radio-update-2026-10-01.mp3',
+    seconds: 379,
+    kind: 'session',
+  },
+  {
     title: 'Zaal on Star 97.7, 10 September 2026',
     detail: 'The full interview about the festival. 7:39.',
     src: '/brand/audio/zaostock-radio-interview-2026-09-10.mp3',
+    seconds: 459,
+    kind: 'session',
   },
   {
     title: 'The ZAOstock radio spot',
     detail: 'The 30-second ad that ran on Star 97.7 in the weeks before the festival.',
     src: '/brand/audio/zaostock-commercial-30s.mp3',
+    seconds: 30,
+    kind: 'spot',
   },
 ];
 
@@ -72,7 +88,7 @@ export const NEWSLETTER: readonly Edition[] = [
   { title: 'Day 268: the Maine artists on the ZAOstock bill', date: '2026-09-25', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-268-the-maine-artists-on-the-zaostock-bill' },
   { title: 'Day 267: 9 days out, everything you need to know', date: '2026-09-24', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-267-9-days-out-everything-you-need-to-know' },
   { title: 'Day 263: 13 days until ZAOstock', date: '2026-09-21', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-263-13-days-until-zaostock' },
-  { title: 'Day 260: Tom Fellenz is playing ZAOstock', date: '2026-09-18', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-260' },
+  // Day 260 removed 2026-09-30: the edition 404s on Paragraph (see zao-media.ts).
   { title: 'Day 259: LyonsDen is playing ZAOstock', date: '2026-09-17', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-259-1' },
   { title: 'Day 258: DCoop is playing ZAOstock', date: '2026-09-15', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-258' },
   { title: 'Day 246: thirty days out', date: '2026-09-04', url: 'https://paragraph.com/@thezao/year-of-the-zabal-day-246' },
@@ -95,3 +111,6 @@ export function embedsFor(name: string): readonly Embed[] {
 }
 
 export const MEDIA_ACTS = LINEUP_NAMES;
+
+/** The two on-air sessions, newest first, for the homepage player. */
+export const RADIO_SESSIONS = RADIO.filter((r) => r.kind === 'session');
