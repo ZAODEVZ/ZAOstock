@@ -1,9 +1,10 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, mkdirSync, symlinkSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { auditFile, getChangedFiles } from './check-pr-review.mjs';
+import { auditFile, getChangedFiles, isEntrypoint } from './check-pr-review.mjs';
+import { pathToFileURL } from 'node:url';
 
 /**
  * A real-world large base64 data URI can contain a coincidental "AKIA..." or
@@ -176,5 +177,68 @@ describe('getChangedFiles - range computation', () => {
     const result = getChangedFiles(clone);
     expect(result.determinable).toBe(true);
     expect(result.files).toEqual([]);
+  });
+});
+
+/**
+ * The entrypoint guard. Before PR 325 it compared import.meta.url with a
+ * hand-built file:// string, so a path with a space never matched; resolving
+ * both sides still missed a symlink. When it misses, main() never runs and
+ * the gate exits 0 having audited nothing, which reads as a pass.
+ */
+describe('isEntrypoint - the gate runs however it is invoked', () => {
+  let root: string;
+  afterEach(() => root && rmSync(root, { recursive: true, force: true }));
+
+  function layout() {
+    root = mkdtempSync(path.join(tmpdir(), 'cpr-entry-'));
+    const spaced = path.join(root, 'space dir');
+    mkdirSync(spaced);
+    const real = path.join(spaced, 'gate.mjs');
+    writeFileSync(real, '');
+    const link = path.join(root, 'link-to-gate.mjs');
+    symlinkSync(real, link);
+    return { real, link, url: pathToFileURL(real).href };
+  }
+
+  it('matches a path that contains a space', () => {
+    const { real, url } = layout();
+    expect(isEntrypoint(url, real)).toBe(true);
+  });
+
+  it('matches a symlink to the script', () => {
+    const { link, url } = layout();
+    expect(isEntrypoint(url, link)).toBe(true);
+  });
+
+  it('matches a relative path', () => {
+    const { real, url } = layout();
+    expect(isEntrypoint(url, path.relative(process.cwd(), real))).toBe(true);
+  });
+
+  it('does not match a different file, or no argv[1]', () => {
+    const { url } = layout();
+    const other = path.join(root, 'other.mjs');
+    writeFileSync(other, '');
+    expect(isEntrypoint(url, other)).toBe(false);
+    expect(isEntrypoint(url, undefined)).toBe(false);
+  });
+
+  it('runs the real script end to end through a symlink in a spaced directory', () => {
+    root = mkdtempSync(path.join(tmpdir(), 'cpr-entry-'));
+    const spaced = path.join(root, 'space dir');
+    mkdirSync(spaced);
+    const copy = path.join(spaced, 'check-pr-review.mjs');
+    copyFileSync(path.join(process.cwd(), 'scripts', 'check-pr-review.mjs'), copy);
+    const link = path.join(root, 'link.mjs');
+    symlinkSync(copy, link);
+    // Empty HOME and a minimal PATH, so a zao-review-gate binary on the machine
+    // running the tests is not handed over to; this must exercise the script.
+    const home = path.join(root, 'home');
+    mkdirSync(home);
+    const env = { PATH: [path.dirname(process.execPath), '/usr/bin', '/bin'].join(path.delimiter), HOME: home } as NodeJS.ProcessEnv;
+    const r = spawnSync(process.execPath, [link], { cwd: root, encoding: 'utf8', env });
+    // main() ran if it printed its own header; silence is the bug.
+    expect(r.stdout).toContain('[check-pr-review]');
   });
 });

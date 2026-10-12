@@ -23,7 +23,7 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -211,6 +211,20 @@ function main() {
 // Guarded so a test can `import { auditFile } from "./check-pr-review.mjs"`
 // without running the whole gate (git calls, process.exit) as an import side
 // effect - main() only fires when this file is the process entrypoint.
-if (process.argv[1] && resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1])) {
+//
+// Compared as real paths on both sides. import.meta.url is the module's real
+// file, percent-encoded; argv[1] is whatever was typed. A raw string compare
+// missed a path with a space in it, and a resolved one still missed a
+// symlinked invocation: either way the gate exited 0 having audited nothing.
+export function isEntrypoint(moduleUrl, argv1) {
+  if (!argv1) return false;
+  try {
+    return realpathSync(fileURLToPath(moduleUrl)) === realpathSync(resolve(argv1));
+  } catch {
+    return false;
+  }
+}
+
+if (isEntrypoint(import.meta.url, process.argv[1])) {
   main();
 }
