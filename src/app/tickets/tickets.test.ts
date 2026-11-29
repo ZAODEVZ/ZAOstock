@@ -143,7 +143,6 @@ describe('the 2027 ticket page claims nothing that is not set', () => {
     expect(src).not.toContain('NEXT_EDITION.date');
     expect(src).not.toContain('nextEditionLine');
     expect(src).not.toContain(NEXT_EDITION.dateLabel);
-    expect(src).not.toContain(NEXT_EDITION.date);
     // Any month, full or short, and any typed 2027 date. FESTIVAL.shortDate in
     // "Last year" is an expression, so its month never appears in the source.
     expect(src).not.toMatch(

@@ -63,23 +63,25 @@ export const FESTIVAL: Festival = {
 // for zaostock 2027", then "Do 18th and we can figure out the rest later if we
 // need to move it".
 //
-// So there are exactly two facts: the date and that the place is not set. No
+// Superseded by Zaal, 2026-11-29 (ORD-997): "Fall 2027, place to be announced".
+// The September 18 day is withdrawn, so NEXT_EDITION carries no ISO date and no
+// day: only the season label.
+//
+// So there are exactly two facts: the season and that the place is not set. No
 // venue, no lineup, no ticket or admission claim, and nothing is "confirmed".
 // THE DATE MAY MOVE. Every page reads this constant (or nextEditionLine()); never
 // type the 2027 date into a page. scripts/check-fact-dedup.mjs fails if
 // `dateLabel` below is hardcoded anywhere under src/app, and
-// src/content/festival.test.ts holds the weekday and the order against FESTIVAL.
+// src/content/festival.test.ts pins the label and the order against FESTIVAL.
 export type NextEdition = {
   name: string;
-  /** ISO calendar date, no time: the day is set, the hours are not. */
-  date: string;
+  /** Season and year only (no day is set): "Fall 2027". */
   dateLabel: string;
   place: string;
 };
 
 export const NEXT_EDITION: NextEdition = {
   name: 'ZAOstock 2027',
-  date: '2027-09-18',
   dateLabel: 'Fall 2027',
   place: 'Place to be announced',
 };

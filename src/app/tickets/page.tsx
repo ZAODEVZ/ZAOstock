@@ -85,7 +85,7 @@ export default function TicketsPage() {
             {NEXT_EDITION.name} tickets.
           </h1>
           <p className="text-lg text-ink-secondary measure m-0">
-            Nothing is on sale yet. ZAOstock 2026 was free to attend - no ticket, no gate. The date, the place and how
+            Nothing is on sale yet. ZAOstock 2026 was free to attend - no ticket, no gate. The day, the place and how
             to get in for 2027 have not been announced. When they are, they go on this page.
           </p>
         </div>
@@ -203,7 +203,7 @@ export default function TicketsPage() {
             <BorderedList
               rows={[
                 { term: `${NEXT_EDITION.name} tickets`, detail: 'Not on sale. How to get in has not been announced.' },
-                { term: 'When and where', detail: 'Not announced yet. It goes on this page when it is.' },
+                { term: 'When and where', detail: 'The day and the place are not announced yet. They go on this page when they are.' },
                 { term: 'Does chipping in buy a ticket', detail: 'No. The tiers above are support only.' },
                 { term: 'What is the difference between them', detail: 'Only the amount.' },
                 { term: 'Other ways to give', detail: 'The tiers above take card. For crypto, give through Giveth, above.' },

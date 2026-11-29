@@ -336,7 +336,9 @@ describe('retired claims stay retired', () => {
     [/\bon-?chain\b/i, 'no crypto or web3 framing on a local Maine surface'],
     [/\bblockchain\b/i, 'no crypto or web3 framing on a local Maine surface'],
     [/\bweb ?3\b/i, 'no crypto or web3 framing on a local Maine surface'],
-    [/\b157\b/, 'never quote a specific ZAO member count, use "100+"'],
+    [/\b157\b/, 'retired on-chain member figure; the member count is "about 190" (Zaal, 2026-11-29, ORD-997)'],
+    [/\b188\b/, 'stale member count; the member count is "about 190" (ORD-997)'],
+    [/\b(100|250)\+\s+(ZAO\s+)?members/i, 'stale member count; the member count is "about 190" (ORD-997)'],
     [/\b1,?452\b/, 'stale WaveWarZ figure, superseded 2026-09-09'],
     [/18 September/, 'the reveal is 13 September; the 18th replicated into a sibling lane'],
     [/\$ ?25,?000|\$ ?25K/i, '$25K is internal only; $5,000 is the only public figure'],
@@ -357,7 +359,7 @@ describe('retired claims stay retired', () => {
 
   // The two press-kit claims Zaal dropped on 2026-09-10 lived in page files and
   // the press kit, not only in this module, so check every file a reader sees.
-  it('keeps "4 million drove through", "N countries" and "confirmed agreement" off every public file', () => {
+  it('keeps "4 million drove through", "N countries", "confirmed agreement" and a stale member count off every public file', () => {
     const roots = ['src/app', 'src/components', 'src/content', 'public', 'docs/marketing/press-kit.md'];
     const files: string[] = [];
     for (const r of roots) {
@@ -373,7 +375,9 @@ describe('retired claims stay retired', () => {
       const src = readFileSync(f, 'utf8');
       // "confirmed agreement": not every partner has a signed one. Zaal,
       // 2026-09-11, of the partner line: "Soften it".
-      return [/four million|\b4 ?million\b/i, /(twenty|\d+\+?)\s+countries/i, /confirmed agreement/i, /paid fairly|printed programme|ordinary saturday|Sculpture Trail|28 events|artist'?s travel/i]
+      // Member count: Zaal, 2026-11-29 (ORD-997): "about 190 members". Never
+      // 157, 188, ~190, 100+ or 250+ as a member count.
+      return [/four million|\b4 ?million\b/i, /(twenty|\d+\+?)\s+countries/i, /confirmed agreement/i, /paid fairly|printed programme|ordinary saturday|Sculpture Trail|28 events|artist'?s travel/i, /\b(100|250)\+\s+(ZAO\s+)?members|\b(157|188)\+?\s+(\w+\s+){0,3}members|~\s?190\s+members/i]
         .filter((re) => re.test(src))
         .map((re) => `${path.relative(process.cwd(), f)}: ${re.source}`);
     });
