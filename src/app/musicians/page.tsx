@@ -30,13 +30,13 @@ export default function MusiciansPage() {
       personaSlug="musicians"
       personaLabel="Musicians"
       hero="Made music nobody is paying you to make? You are who we built this for."
-      subhead={`ZAOstock was a one-day outdoor festival in Ellsworth, Maine on ${FESTIVAL.shortDate}. Every artist on stage was discovered through The ZAO, a community of 100+ independent musicians who actually support each other's work.`}
+      subhead={`ZAOstock was a one-day outdoor festival in Ellsworth, Maine on ${FESTIVAL.shortDate}. Every artist on stage was discovered through The ZAO, a community of about 190 members who actually support each other's work.`}
       youGetHeading={{ eyebrow: 'What artists got', title: 'In 2026' }}
       weAskHeading={{ eyebrow: 'What we asked', title: 'In return' }}
       youGet={[
         'A real stage in front of a real audience, on Franklin Street and on the livestream.',
         'A recording of the set and photos from the day, for the recap.',
-        'A direct line into the ZAO music community - 100+ people who already care about independent artists.',
+        'A direct line into the ZAO music community - about 190 members who already care about independent artists.',
       ]}
       weAsk={[
         'A set window: 33 or 40 minutes, set by the running order.',

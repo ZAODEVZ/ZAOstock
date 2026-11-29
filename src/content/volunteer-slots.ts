@@ -11,7 +11,7 @@
 // and make it better". So this is now the sheet for ZAOstock 2027. The 2026
 // sheet (Franklin Street, 2 to 4 October) is in git history at #412.
 //
-// WHAT 2027 MAY SAY. ZAOstock 2027 has two facts: the date in NEXT_EDITION and
+// WHAT 2027 MAY SAY. ZAOstock 2027 has two facts: the season in NEXT_EDITION and
 // that the place is not set (src/content/festival.ts). So nothing here names a
 // venue, a street, a time of day, an after-party or a livestream as if it were
 // arranged. Jobs are described relative to festival day, and `plannedFor2026`

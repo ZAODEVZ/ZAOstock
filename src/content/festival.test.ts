@@ -45,33 +45,26 @@ describe('FESTIVAL facts', () => {
   });
 });
 
-// ZAOstock 2027. Zaal, 2026-10-04: "Do 18th and we can figure out the rest later
-// if we need to move it". The date is the only thing set; the place is not.
+// ZAOstock 2027. Zaal, 2026-11-29 (ORD-997): "Fall 2027, place to be announced".
+// No day is set, so NEXT_EDITION carries the season label and no ISO date.
 describe('NEXT_EDITION (ZAOstock 2027)', () => {
-  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  // Noon UTC, so no timezone can move the calendar day.
-  const day = new Date(`${NEXT_EDITION.date}T12:00:00Z`);
-
-  it('the dateLabel weekday, month, day and year match the ISO date', () => {
-    const label = `${WEEKDAYS[day.getUTCDay()]}, ${MONTHS[day.getUTCMonth()]} ${day.getUTCDate()}, ${day.getUTCFullYear()}`;
-    expect(NEXT_EDITION.dateLabel).toBe(label);
-    expect(NEXT_EDITION.dateLabel.startsWith('Saturday,')).toBe(true);
-  });
-
-  it('the weekday check can fail: a wrong weekday is caught', () => {
-    const wrong = `Friday, ${MONTHS[day.getUTCMonth()]} ${day.getUTCDate()}, ${day.getUTCFullYear()}`;
-    expect(wrong).not.toBe(NEXT_EDITION.dateLabel);
+  it('pins the season label and carries no day or ISO date', () => {
+    expect(NEXT_EDITION.dateLabel).toBe('Fall 2027');
+    expect(Object.keys(NEXT_EDITION).sort()).toEqual(['dateLabel', 'name', 'place']);
+    const blob = JSON.stringify(NEXT_EDITION);
+    expect(blob).not.toMatch(/2027-\d|September|Sept?\b|Saturday|\b18(th)?\b/i);
   });
 
   it('is after the 2026 festival', () => {
-    expect(day.getTime()).toBeGreaterThan(new Date(FESTIVAL.date).getTime());
+    const year = Number(NEXT_EDITION.dateLabel.match(/\b(20\d{2})\b/)?.[1]);
+    expect(year).toBe(2027);
+    expect(year).toBeGreaterThan(new Date(FESTIVAL.date).getFullYear());
   });
 
-  it('sets the date and says the place is not set, and names no venue, lineup or ticket', () => {
+  it('sets the season and says the place is not set, and names no venue, lineup or ticket', () => {
     expect(NEXT_EDITION.name).toBe('ZAOstock 2027');
     expect(NEXT_EDITION.place).toBe('Place to be announced');
-    expect(nextEditionLine()).toBe('ZAOstock 2027: Saturday, September 18, 2027. Place to be announced.');
+    expect(nextEditionLine()).toBe('ZAOstock 2027: Fall 2027. Place to be announced.');
     const blob = JSON.stringify(NEXT_EDITION).toLowerCase();
     for (const word of ['confirmed', 'ticket', 'rsvp', 'lineup', 'free', 'parklet', 'ellsworth']) {
       expect(blob).not.toContain(word);

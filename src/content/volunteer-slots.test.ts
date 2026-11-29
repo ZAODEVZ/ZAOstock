@@ -43,7 +43,6 @@ describe('volunteer sheet', () => {
 
   it('never types the 2027 date or a place into the sheet; the page reads NEXT_EDITION', () => {
     expect(text).not.toContain(NEXT_EDITION.dateLabel);
-    expect(text).not.toContain(NEXT_EDITION.date);
     const file = readFileSync(path.join(__dirname, 'volunteer-slots.ts'), 'utf8');
     expect(file).not.toContain(NEXT_EDITION.dateLabel);
   });

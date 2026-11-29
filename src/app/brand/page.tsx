@@ -20,7 +20,7 @@ import { CopyBlock } from './CopyBlock';
 //
 // ONE ASSET DELIBERATELY LEFT OUT of this drop: a moose-mark variant reading
 // "EST 2017". That date is wrong - ZAO started in 2024
-// (src/content/site.ts weeklySessions: "since 30 July 2024"; src/app/page.tsx
+// (src/content/site.ts weeklySessions: "120+ weekly sessions since 2024"; src/app/page.tsx
 // already strips an identical "Est. 2017" claim from Candy's original build
 // for the same reason) - so it is not published here. Flagged to the seat
 // rather than silently dropped.

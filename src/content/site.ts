@@ -725,16 +725,20 @@ export const ELLSWORTH = {
 
 /** Deck slide 2. The newsletter count is VERIFY in the deck and does not render. */
 export const ZAO = {
-  weeklySessions: { value: '100+', label: 'consecutive weekly sessions since 30 July 2024' },
+  weeklySessions: { value: '120+', label: 'weekly sessions since 2024' },
   /**
    * RETIRED 2026-09-09: this was `157` / "verified on-chain governance members",
-   * and it broke two standing rules at once on a public sponsor surface - never
-   * quote a specific ZAO member count (use "100+"), and no crypto or web3
+   * and it broke two standing rules at once on a public sponsor surface - the
+   * member-count rule of the time (since superseded, see MEMBER COUNT below),
+   * and no crypto or web3
    * framing in copy aimed at a local Maine audience. It was found live on
    * /sponsor by the retired-claims registry, not by anyone re-reading this file.
    *
    * Replaced with the track record, which is what a sponsor is actually weighing
    * and is sourced from SERIES below rather than invented.
+   *
+   * MEMBER COUNT. Zaal, 2026-11-29 (ORD-997): "about 190 members". That is the
+   * only public member count; never 157, 188, ~190, 100+ or 250+.
    */
   festivalsRun: { value: '3', label: 'live festivals run since 2024, before ZAOstock' },
 } as const;

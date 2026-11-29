@@ -40,7 +40,7 @@ const LINEUP_LINES = PLAYED_NAMES.map(
 
 const CONTENT = `# ZAOstock
 
-> A free, one-day, artist-built music festival held on Franklin Street in downtown Ellsworth, Maine, ${FESTIVAL.dateLabel}. It was part of the 9th Annual Art of Ellsworth during Maine Craft Weekend. Produced by ZAO Festivals, the events arm of The ZAO, an independent community of musicians and digital creators (100+ members, weekly sessions since 30 July 2024).
+> A free, one-day, artist-built music festival held on Franklin Street in downtown Ellsworth, Maine, ${FESTIVAL.dateLabel}. It was part of the 9th Annual Art of Ellsworth during Maine Craft Weekend. Produced by ZAO Festivals, the events arm of The ZAO, an independent community of musicians and digital creators (about 190 members, 120+ weekly sessions since 2024).
 
 ZAOstock was the first ZAO Festivals event in Maine, after ZAO-PALOOZA (New York City, 2024), ZAO-CHELLA (Miami, Wynwood, during Art Basel, December 2024) and ZAOville (Laurel, Maryland, July 2026, co-hosted with DCoop).
 
