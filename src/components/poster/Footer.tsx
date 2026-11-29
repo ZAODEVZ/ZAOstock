@@ -83,7 +83,6 @@ export function Footer() {
           </nav>
         </div>
       </div>
-      <div className="wrap mt-4 text-xs"><a href="https://context.thezao.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-onfill/70 hover:text-onfill">Context boxes: context.thezao.com</a></div>
     </footer>
   );
 }
