@@ -80,11 +80,11 @@ export type NextEdition = {
 export const NEXT_EDITION: NextEdition = {
   name: 'ZAOstock 2027',
   date: '2027-09-18',
-  dateLabel: 'Saturday, September 18, 2027',
+  dateLabel: 'Fall 2027',
   place: 'Place to be announced',
 };
 
-/** "ZAOstock 2027: Saturday, September 18, 2027. Place to be announced." - the one sentence pages use. */
+/** "ZAOstock 2027: Fall 2027. Place to be announced." - the one sentence pages use. */
 export function nextEditionLine(): string {
   return `${NEXT_EDITION.name}: ${NEXT_EDITION.dateLabel}. ${NEXT_EDITION.place}.`;
 }

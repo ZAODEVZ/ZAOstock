@@ -71,7 +71,7 @@ describe('NEXT_EDITION (ZAOstock 2027)', () => {
   it('sets the date and says the place is not set, and names no venue, lineup or ticket', () => {
     expect(NEXT_EDITION.name).toBe('ZAOstock 2027');
     expect(NEXT_EDITION.place).toBe('Place to be announced');
-    expect(nextEditionLine()).toBe('ZAOstock 2027: Saturday, September 18, 2027. Place to be announced.');
+    expect(nextEditionLine()).toBe('ZAOstock 2027: Fall 2027. Place to be announced.');
     const blob = JSON.stringify(NEXT_EDITION).toLowerCase();
     for (const word of ['confirmed', 'ticket', 'rsvp', 'lineup', 'free', 'parklet', 'ellsworth']) {
       expect(blob).not.toContain(word);

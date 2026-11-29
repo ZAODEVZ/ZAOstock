@@ -725,7 +725,7 @@ export const ELLSWORTH = {
 
 /** Deck slide 2. The newsletter count is VERIFY in the deck and does not render. */
 export const ZAO = {
-  weeklySessions: { value: '100+', label: 'consecutive weekly sessions since 30 July 2024' },
+  weeklySessions: { value: '120+', label: 'weekly sessions since 2024' },
   /**
    * RETIRED 2026-09-09: this was `157` / "verified on-chain governance members",
    * and it broke two standing rules at once on a public sponsor surface - never
