@@ -201,7 +201,8 @@ about an external service that stayed loud after it stopped being true, which is
 the exact failure this repo now guards against.
 <!-- re-checked 2026-09-22: /api/events/zaostock/lineup and /api/events/zaostock-2026/lineup both 200 with the same first artist (The Crown Vics, id aedc603c); /api/events/not-a-festival/lineup 404s {"error":"Event not found"}, so the 200s are the alias answering and not a catch-all. Still closed. -->
 <!-- re-checked 2026-10-22 (board-burn lane, curl): /api/events/zaostock/lineup and /api/events/zaostock-2026/lineup both 200 with the same first artist (The Crown Vics, id aedc603c); /api/events/not-a-festival/lineup 404s {"error":"Event not found"}. Same as 2026-09-22, still closed. -->
-<!-- re-check: 2026-11-21 -->
+<!-- re-checked 2026-11-29 against src/lib/event-slugs.ts:24-34 and src/lib/lineup.ts:32-54. The mobile slug canonicalizes to zaostock before the events lookup, and an unknown slug remains unchanged and returns not-found. src/app/api/events/[slug]/lineup/route.ts:58-60 maps that to HTTP 404; route.test.ts:85-93 and 99-125 cover both behaviors. -->
+<!-- re-check: 2026-12-29 -->
 
 </details>
 
