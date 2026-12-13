@@ -38,8 +38,8 @@ Venue and town
 
 Sponsors
 - 2027 model is sponsor commission, no fixed advisory fees; nine open design questions are listed in PR #475 doc section 4.
-- Pitch deck exists (Notion "[Max chat] ZAO Festivals 2027 pitch deck ... Dec 7"); its ask slide has no contact name (UNVERIFIED current state). First target Openstage (Mac draft, from the Notion ZAO Festivals hub; UNVERIFIED). Nothing goes out without Zaal's word.
-- Timo's pilot invoice and 2027 sponsor answers: UNVERIFIED.
+- Pitch deck exists (Notion "[Max chat] ZAO Festivals 2027 pitch deck ... Dec 7"); its ask slide has no contact name (UNVERIFIED current state). Sponsor targets are kept off this public doc. Nothing goes out without Zaal's word.
+- Timo's 2027 sponsor answers: UNVERIFIED.
 
 Volunteers
 - Open 2027 volunteer sheet is linked from /tickets (PR #488). Volunteer count: 2 rows in the Notion volunteers table per ORD-913, 2027 count UNVERIFIED.
@@ -75,7 +75,7 @@ Ranked by lead time (longest first). Effort: S under half a day, M a few days, L
 
 ## 5. Questions for Zaal
 
-1. Timo's 2027 role: keep paid sponsor-finding as a written scope with a fee line, decided once the sponsor deck exists? Suggested: yes.
+1. Timo's 2027 role: write his 2027 scope down once the sponsor deck exists, with the terms kept off this public repo? Suggested: yes.
 2. Venue: ask the town first for a downtown site and treat the other candidate venues as backups only? Suggested: yes. (Wording stays "place to be announced".)
 3. Send the artist agreement to the 3 musicians from 2026 for retroactive signature, after you review the template? Suggested: yes.
 4. Which attendance number do we publish for 2026 and 2027? Suggested: no public number until a door count exists; 2026 stays "about 250, organiser estimate".
