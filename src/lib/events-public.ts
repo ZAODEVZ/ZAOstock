@@ -31,6 +31,8 @@ export function todayInEventsZone(now: Date = new Date()): string {
 export function shapeEvent<T extends EventRow>(row: T, now: Date = new Date()): T {
   const status = (row.status ?? '').toLowerCase();
   const day = typeof row.event_date === 'string' ? row.event_date.slice(0, 10) : '';
+  // The regex checks shape only: an impossible date such as 2026-13-45 passes it and is
+  // compared as text. Dates come from the events table, which stores real calendar days.
   const hasDate = /^\d{4}-\d{2}-\d{2}$/.test(day) && !UNANNOUNCED_STATUSES.has(status);
   if (!hasDate) return { ...row, event_date: null };
   if (day < todayInEventsZone(now)) return { ...row, status: 'past' };

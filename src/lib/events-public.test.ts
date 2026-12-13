@@ -10,6 +10,10 @@ describe('shapeEvent', () => {
     expect(shapeEvent(row, NOW)).toEqual({ name: 'A', event_date: '2026-07-25', status: 'past' });
   });
 
+  it('returns a row dated one day before today as past', () => {
+    expect(shapeEvent({ event_date: '2026-12-12', status: 'upcoming' }, NOW).status).toBe('past');
+  });
+
   it('keeps today and later dates as they are', () => {
     const today = { event_date: '2026-12-13', status: 'upcoming' };
     const later = { event_date: '2027-01-02', status: 'upcoming' };
