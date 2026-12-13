@@ -38,7 +38,7 @@ Venue and town
 
 Sponsors
 - Nine open sponsor design questions are listed in PR #475 doc section 4.
-- Pitch deck exists (Notion "ZAO Festivals 2027 pitch deck, Dec 7"); its ask slide has no contact name (UNVERIFIED current state). Sponsor targets are kept off this public doc. Nothing goes out without Zaal's word.
+- Pitch deck exists (Notion "ZAO Festivals 2027 pitch deck, Dec 7"); UNVERIFIED whether the ask slide has a contact name. Sponsor targets are kept off this public doc. Nothing goes out without Zaal's word.
 - Timo's 2027 sponsor answers: UNVERIFIED.
 
 Volunteers
