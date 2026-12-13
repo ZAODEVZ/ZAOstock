@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getStockTeamMember } from '@/lib/auth/session';
 import { getSupabaseAdmin } from '@/lib/db/supabase';
+import { shapeEvents } from '@/lib/events-public';
 
 export async function GET() {
   const member = await getStockTeamMember();
@@ -13,5 +14,5 @@ export async function GET() {
     .order('event_date');
 
   if (error) return NextResponse.json({ error: 'Failed to load events' }, { status: 500 });
-  return NextResponse.json({ events: data });
+  return NextResponse.json({ events: shapeEvents(data) });
 }
