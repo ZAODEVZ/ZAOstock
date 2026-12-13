@@ -37,7 +37,7 @@ Venue and town
 - Towns Of (local news and events platform): footprint may not include Maine; open question in PR #475.
 
 Sponsors
-- 2027 model is sponsor commission, no fixed advisory fees; nine open design questions are listed in PR #475 doc section 4.
+- Nine open sponsor design questions are listed in PR #475 doc section 4.
 - Pitch deck exists (Notion "[Max chat] ZAO Festivals 2027 pitch deck ... Dec 7"); its ask slide has no contact name (UNVERIFIED current state). Sponsor targets are kept off this public doc. Nothing goes out without Zaal's word.
 - Timo's 2027 sponsor answers: UNVERIFIED.
 
@@ -55,27 +55,27 @@ Ranked by lead time (longest first). Effort: S under half a day, M a few days, L
 |---|---|---|---|---|
 | 1 | Pick the venue path and open the permit question (who to ask, what the town needs, how far ahead) | Longest | L | Zaal decides; asks go out on his word |
 | 2 | Fix the exact date only after the venue answer; keep "Fall 2027" public until then | Long | S | Zaal |
-| 3 | Budget shape by line (venue, permits, stage and sound, stream uplink, artist fees, insurance, sponsor income, close-out), no amounts here | Long | S | Zaal supplies figures |
+| 3 | Budget shape by line, figures from Zaal | Long | S | Zaal |
 | 4 | Sponsor deck final, fix the missing contact on the ask slide, then first contact | Long | M | Zaal approves every send |
 | 5 | 2027 artist agreement from the July template, plus retroactive signatures for the 2026 musicians | Medium | S to draft | Zaal reviews, sends |
 | 6 | Artist outreach, after the date is fixed | Medium | L | Zaal |
 | 7 | Stream uplink plan, tested before the day | Medium | M | None to plan |
 | 8 | One sign-up destination, per-channel tracking links, door count method | Medium | S to decide, M to build | Zaal picks |
-| 9 | 2026 close-out: reconcile costs and invoices, write the retrospective, assign an owner | Short | S to M | Zaal |
+| 9 | 2026 close-out and retrospective, with an owner | Short | S to M | Zaal |
 | 10 | Data cleanup: fix the two "upcoming" rows, private 2026 snapshot, retire legacy tables after a check | Short | M | Zaal's go for the data write |
 | 11 | Wording sweep to "Fall 2027" across Notion and repo copy (ORD-2304, ORD-2264 rows) | Short | S | Agents, Zaal merges public PRs |
-| 12 | Correct the zao-festivals ICM box (see question 5) | Short | S | Zaal confirms figures; PR merged by Zaal |
+| 12 | Correct the zao-festivals ICM box (see question 5) | Short | S | Zaal confirms figures and merges the PR |
 
 ## 4. Who owns what
 
-- ZAO Festivals / Meridian Ridge (Timo Townsend): 2026 pilot lead, feedback form and artist agreement follow-up. 2027 role: not decided (UNVERIFIED current state).
+- ZAO Festivals / Meridian Ridge (the ZAO Festivals lead): 2026 pilot lead, feedback form and artist agreement follow-up. 2027 role: not decided (UNVERIFIED current state).
 - Zaal: decisions, venue, permits, money, artist contact, every outbound send, merges of public copy.
 - IMan: sponsor deck, clipping and media index, day-of social. UNVERIFIED for 2027 scope.
 - Agents (Desktop coordinator, Mac orchestrator, ZOE, lanes): drafts, research, counts, wording PRs. Note from ORD-2264: ZAOstock, ZAOOS and zao-hats have no owner in owners.md, so repo rows go to the Mac board.
 
 ## 5. Questions for Zaal
 
-1. Timo's 2027 role: write his 2027 scope down once the sponsor deck exists, with the terms kept off this public repo? Suggested: yes.
+1. Timo's 2027 role: write his 2027 scope down once the deck is final, with the terms kept off this public repo? Suggested: yes.
 2. Venue: ask the town first for a downtown site and treat the other candidate venues as backups only? Suggested: yes. (Wording stays "place to be announced".)
 3. Send the artist agreement to the 3 musicians from 2026 for retroactive signature, after you review the template? Suggested: yes.
 4. Which attendance number do we publish for 2026 and 2027? Suggested: no public number until a door count exists; 2026 stays "about 250, organiser estimate".
@@ -87,5 +87,5 @@ Also on the board, not asked here: retitling public PRs 444, 450, 488 and 507 (t
 
 - ZAODEVZ/zaostock PRs: 444 (2027 date line), 450 (two events in 2027), 475 (wrap-up and sponsor planning), 488 (/tickets), 507 (member count, 2027 date, fractal count).
 - docs/2027/2026-wrap-and-2027-planning.md
-- Notion: "ZAOstock and the Festivals"; "ZAOstock 2027 prep (draft, Dec 5)"; "ZAOstock data ... (ORD-913)"; "Bonfire deprecation and export (2026-11-27)"; "ZAO Festivals: pitch deck, Dec 7".
+- Notion: "ZAOstock and the Festivals"; "ZAOstock 2027 prep (draft, Dec 5)"; "ZAOstock data ... (ORD-913)"; "Bonfire deprecation and export (2026-11-27)"; "ZAO Festivals: pitch deck, Dec 7"; "ZAOstock" (Muse mirror).
 - Agent orders rows ORD-1678, ORD-2264, ORD-2304 (titles and Results).
