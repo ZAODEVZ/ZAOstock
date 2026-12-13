@@ -38,7 +38,7 @@ Venue and town
 
 Sponsors
 - Nine open sponsor design questions are listed in PR #475 doc section 4.
-- Pitch deck exists (Notion "[Max chat] ZAO Festivals 2027 pitch deck ... Dec 7"); its ask slide has no contact name (UNVERIFIED current state). Sponsor targets are kept off this public doc. Nothing goes out without Zaal's word.
+- Pitch deck exists (Notion "ZAO Festivals 2027 pitch deck, Dec 7"); its ask slide has no contact name (UNVERIFIED current state). Sponsor targets are kept off this public doc. Nothing goes out without Zaal's word.
 - Timo's 2027 sponsor answers: UNVERIFIED.
 
 Volunteers
@@ -56,7 +56,7 @@ Ranked by lead time (longest first). Effort: S under half a day, M a few days, L
 | 1 | Pick the venue path and open the permit question (who to ask, what the town needs, how far ahead) | Longest | L | Zaal decides; asks go out on his word |
 | 2 | Fix the exact date only after the venue answer; keep "Fall 2027" public until then | Long | S | Zaal |
 | 3 | Budget shape by line, figures from Zaal | Long | S | Zaal |
-| 4 | Sponsor deck final, fix the missing contact on the ask slide, then first contact | Long | M | Zaal approves every send |
+| 4 | Sponsor deck final, add a contact name to the ask slide if it is still missing, then first contact | Long | M | Zaal approves every send |
 | 5 | 2027 artist agreement from the July template, plus retroactive signatures for the 2026 musicians | Medium | S to draft | Zaal reviews, sends |
 | 6 | Artist outreach, after the date is fixed | Medium | L | Zaal |
 | 7 | Stream uplink plan, tested before the day | Medium | M | None to plan |
@@ -79,7 +79,7 @@ Ranked by lead time (longest first). Effort: S under half a day, M a few days, L
 2. Venue: ask the town first for a downtown site and treat the other candidate venues as backups only? Suggested: yes. (Wording stays "place to be announced".)
 3. Send the artist agreement to the 3 musicians from 2026 for retroactive signature, after you review the template? Suggested: yes.
 4. Which attendance number do we publish for 2026 and 2027? Suggested: no public number until a door count exists; 2026 stays "about 250, organiser estimate".
-5. Budget-box mismatch: the ICM zao-festivals box (context.thezao.com/zao-festivals, read 5 Dec) gives a 2026 budget in a range that does not match Notion, which says free and broke even. Which is right, and may an agent PR the correction to zao-icm for you to merge? This was read only on 5 Dec and not re-checked today: UNVERIFIED.
+5. The 2026 budget, two asks. The ICM zao-festivals box (context.thezao.com/zao-festivals, read 5 Dec, not re-checked today: UNVERIFIED) gives a 2026 budget range, and Notion says the event was free and broke even. Both can be true. (a) What was the 2026 budget range? (b) Did 2026 break even? If the box is wrong on either, may an agent PR the correction to zao-icm for you to merge?
 
 Also on the board, not asked here: retitling public PRs 444, 450, 488 and 507 (their titles still carry the old exact day), and the /api/events data write (ORD-2264).
 
@@ -87,5 +87,5 @@ Also on the board, not asked here: retitling public PRs 444, 450, 488 and 507 (t
 
 - ZAODEVZ/zaostock PRs: 444 (2027 date line), 450 (two events in 2027), 475 (wrap-up and sponsor planning), 488 (/tickets), 507 (member count, 2027 date, fractal count).
 - docs/2027/2026-wrap-and-2027-planning.md
-- Notion: "ZAOstock and the Festivals"; "ZAOstock 2027 prep (draft, Dec 5)"; "ZAOstock data ... (ORD-913)"; "Bonfire deprecation and export (2026-11-27)"; "ZAO Festivals: pitch deck, Dec 7"; "ZAOstock" (Muse mirror).
+- Notion: "ZAOstock and the Festivals"; "ZAOstock 2027 prep (draft, Dec 5)"; "ZAOstock data ... (ORD-913)"; "Bonfire deprecation and export (2026-11-27)"; "ZAO Festivals 2027 pitch deck, Dec 7"; "ZAOstock" (Muse mirror).
 - Agent orders rows ORD-1678, ORD-2264, ORD-2304 (titles and Results).
