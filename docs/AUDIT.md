@@ -118,13 +118,13 @@ still `2026-08-25T18:44:44Z` (GitHub API, this repo's own metadata), now 30
 days, so no build attempt has been made since. Re-verified 2026-10-11:
 `pushed_at` is still `2026-08-25T18:44:44Z` (same API call), now 47 days, so
 still no build attempt and still unverified.** The re-check condition is Zaal
-running the command below, not a date. Re-verified 2026-11-12T14:23Z: `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` still returns `2026-08-25T18:44:44Z` (same API call), now 79 days, so still no build attempt and still unverified. Re-verified 2026-12-13T17:53Z: `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` still returns `2026-08-25T18:44:44Z` (same API call), now 110 days, so still no build attempt and still unverified. <!-- re-check: 2027-01-12 -->
+running the command below, not a date. Re-verified 2026-11-12T14:23Z: `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` still returns `2026-08-25T18:44:44Z` (same API call), now 79 days, so still no build attempt and still unverified. Re-verified 2026-12-13T17:53Z: `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` still returns `2026-08-25T18:44:44Z` (same API call), now 110 days, so no push since 2026-08-25. `pushed_at` only shows pushes, and an EAS build can run without one, so build attempts are not verified either way; item 2 stays unverified. <!-- re-check: 2027-01-12 -->
 Build 13 failed on this and was never retried until this session. Run from a **real Terminal.app window**, not through Claude Code:
 ```
-cd /tmp/zaostock-app   # or wherever the mobile repo is checked out locally
+cd zao-festivals   # your local checkout of the mobile repo
 eas build --platform ios --profile production
 ```
-Expect a prompt about syncing provisioning/capabilities — confirm yes.
+Expect a prompt about syncing provisioning/capabilities - confirm yes.
 
 ### 3. Fresh TestFlight build once #2 is confirmed
 **UNVERIFIED from this seat.** Note the precondition changed: this used to wait on
@@ -137,7 +137,7 @@ Re-verified 2026-11-12T14:23Z: #2 is still unconfirmed; `gh api repos/bettercall
 Re-verified 2026-12-13T17:53Z: #2 is still unconfirmed; `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` returns `2026-08-25T18:44:44Z` (110 days), unchanged since the 2026-11-12 check, so this is still gated.**
 <!-- re-check: 2027-01-12 -->
 ```
-cd /tmp/zaostock-app
+cd zao-festivals   # your local checkout of the mobile repo
 eas build --platform ios --profile production
 eas submit --platform ios --profile production --latest
 ```
