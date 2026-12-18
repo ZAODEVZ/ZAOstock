@@ -66,7 +66,8 @@ Two repos:
 > another bump.** That marker is still not built; this pass only re-verified and re-dated, and the gap is
 > flagged in the pull request that set this date.
 > **Re-verified 2026-12-18T09:53Z (IMan's desk).** `gh api repos/bettercallzaal/zao-festivals` now returns **404 Not Found** from the ZAODEVZ account (also not under ZAODEVZ, and the public URL is 404). The repo is private to its owner or gone, so items 2 and 3 cannot be checked from this seat at all. They stand as written until Zaal confirms either way. The event-aware marker is still owed.
-> <!-- re-check: 2027-01-18 -->
+> The guard now understands this: the marker below waits on the event, not a date (event markers, `src/content/recheck.test.ts`).
+> <!-- re-check-when: bettercallzaal/zao-festivals gets a new push or Zaal runs the EAS build; checked: 2026-12-18 -->
 
 ### 1. ~~Production is pointed at the wrong Supabase database~~ — RESOLVED
 
@@ -113,7 +114,7 @@ still `2026-08-25T18:44:44Z` (GitHub API, this repo's own metadata), now 30
 days, so no build attempt has been made since. Re-verified 2026-10-11:
 `pushed_at` is still `2026-08-25T18:44:44Z` (same API call), now 47 days, so
 still no build attempt and still unverified.** The re-check condition is Zaal
-running the command below, not a date. Re-verified 2026-11-12T14:23Z: `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` still returns `2026-08-25T18:44:44Z` (same API call), now 79 days, so still no build attempt and still unverified. Re-checked 2026-12-18T09:53Z: the repo now returns 404 from the ZAODEVZ account, so this can't be measured from here. Still unverified. <!-- re-check: 2027-01-18 -->
+running the command below, not a date. Re-verified 2026-11-12T14:23Z: `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` still returns `2026-08-25T18:44:44Z` (same API call), now 79 days, so still no build attempt and still unverified. Re-checked 2026-12-18T09:53Z: the repo now returns 404 from the ZAODEVZ account, so this can't be measured from here. Still unverified. <!-- re-check-when: bettercallzaal/zao-festivals gets a new push or Zaal runs the EAS build; checked: 2026-12-18 -->
 Build 13 failed on this and was never retried until this session. Run from a **real Terminal.app window**, not through Claude Code:
 ```
 cd /tmp/zaostock-app   # or wherever the mobile repo is checked out locally
@@ -129,7 +130,7 @@ Re-verified 2026-09-24: #2 is still unconfirmed on the same evidence, so this is
 still gated, still unchanged. Re-verified 2026-10-11: #2 is still unconfirmed,
 `pushed_at` unchanged at `2026-08-25T18:44:44Z`, so this is still gated.
 Re-verified 2026-11-12T14:23Z: #2 is still unconfirmed; `gh api repos/bettercallzaal/zao-festivals --jq .pushed_at` returns `2026-08-25T18:44:44Z` (79 days), the same value as at the 2026-10-11 check, so this is still gated. Re-checked 2026-12-18T09:53Z: the repo returns 404 from the ZAODEVZ account, #2 can't be confirmed, so this is still gated.**
-<!-- re-check: 2027-01-18 -->
+<!-- re-check-when: bettercallzaal/zao-festivals gets a new push or Zaal runs the EAS build; checked: 2026-12-18 -->
 ```
 cd /tmp/zaostock-app
 eas build --platform ios --profile production
