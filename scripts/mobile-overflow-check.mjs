@@ -46,6 +46,8 @@ const PAGES = [
   ['program', '/program'],
   ['artists', '/artists'],
   ['artist-dcoop', '/artist/dcoop'],
+  ['artists-2027', '/2027/artists'],
+  ['artist-2027-anuran', '/2027/artist/anuran'],
   ['tickets', '/tickets'],
   ['acadia', '/acadia'],
   ['afterparty', '/afterparty'],

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { LINEUP_NAMES } from '@/content/site';
 import { slugify } from '@/lib/artists';
+import { PERFORMERS_2027 } from '@/content/performers-2027';
 
 const BASE = 'https://zaostock.com';
 
@@ -56,6 +57,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // (LINEUP_NAMES + slugify) that artist-slugs.test.ts holds every act's
     // URL to, so this list can't drift from the real routes.
     ...LINEUP_NAMES.map((name) => `/artist/${slugify(name)}`),
+    // ZAOstock 2027 performer profiles (iman-desk #284), from the same list
+    // the /2027/artist/[slug] routes are built from.
+    '/2027/artists',
+    ...PERFORMERS_2027.map((p) => `/2027/artist/${p.slug}`),
   ];
 
   return routes.map((path) => ({

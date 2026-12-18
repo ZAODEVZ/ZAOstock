@@ -79,7 +79,7 @@ const config: NextConfig = {
               // applies the path after the redirect.
               // src/content/csp-frame-src.test.ts fails when a framed host is
               // missing here, so the next embed cannot repeat this.
-              "frame-src 'self' https://docs.google.com https://js.stripe.com https://www.youtube-nocookie.com https://player.twitch.tv https://www.google.com/maps https://www.google.com/maps/embed",
+              "frame-src 'self' https://docs.google.com https://js.stripe.com https://www.youtube-nocookie.com https://open.spotify.com/embed/ https://player.twitch.tv https://www.google.com/maps https://www.google.com/maps/embed",
               "object-src 'none'",
               "base-uri 'self'",
             ].join('; '),
