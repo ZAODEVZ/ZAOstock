@@ -53,7 +53,7 @@ export const LINEUP_ARTISTS: readonly LineupArtistEntry[] = [
     order: '07',
     name: 'Tom Fellenz',
     slug: 'tom-fellenz',
-    genre: 'Solo Instrumental Acoustic Guitar',
+    genre: 'Acoustic Rock Guitarist',
     highlight: 'Closes out the Outdoor Festival on the parklet stage',
   },
 ];
