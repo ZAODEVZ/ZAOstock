@@ -19,6 +19,7 @@ interface Artist {
   id: string;
   name: string;
   genre: string;
+  bio?: string | null;
   city: string;
   status: 'wishlist' | 'contacted' | 'interested' | 'confirmed' | 'declined' | 'travel_booked';
   socials: string;
@@ -359,6 +360,10 @@ function ArtistEditRow({
   members: Member[];
   onUpdate: (id: string, updates: Record<string, unknown>) => void;
 }) {
+  const [genre, setGenre] = useState(artist.genre || '');
+  const [bio, setBio] = useState(artist.bio || '');
+  const [linkState, setLinkState] = useState<'idle' | 'working' | 'copied' | 'failed'>('idle');
+  const [linkUrl, setLinkUrl] = useState('');
   const [travelFrom, setTravelFrom] = useState(artist.travel_from || '');
   const [socials, setSocials] = useState(artist.socials || '');
   const [notes, setNotes] = useState(artist.notes || '');
@@ -372,6 +377,8 @@ function ArtistEditRow({
 
   function save() {
     onUpdate(artist.id, {
+      genre: genre.trim(),
+      bio,
       travel_from: travelFrom,
       socials,
       notes,
@@ -385,8 +392,64 @@ function ArtistEditRow({
     });
   }
 
+  // The act's own edit link (/artist/<slug>?token=...), so the act can change
+  // its own genre, bio, photo and socials. Send it to that act only.
+  async function copyEditLink() {
+    setLinkState('working');
+    try {
+      const res = await fetch('/api/team/artists/edit-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: artist.id }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const { path } = (await res.json()) as { path: string };
+      const url = `${window.location.origin}${path}`;
+      setLinkUrl(url);
+      try {
+        await navigator.clipboard.writeText(url);
+        setLinkState('copied');
+      } catch {
+        // Clipboard can be refused (http, some browsers); the link still shows below.
+        setLinkState('idle');
+      }
+    } catch {
+      setLinkState('failed');
+    }
+  }
+
   return (
     <div className="space-y-2">
+      <div className="grid grid-cols-2 gap-2">
+        <input
+          value={genre}
+          onChange={(e) => setGenre(e.target.value)}
+          placeholder="Genre, as the act wants it shown"
+          maxLength={100}
+          className="bg-[#0d1b2a] border border-white/[0.06] rounded px-2 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#f5a623]/30"
+        />
+        <button
+          type="button"
+          onClick={copyEditLink}
+          disabled={linkState === 'working'}
+          className="border border-[#f5a623]/40 text-[#f5a623] hover:bg-[#f5a623]/10 rounded px-2 py-1.5 text-xs transition-colors disabled:opacity-50"
+        >
+          {linkState === 'working' ? 'Making link...' : linkState === 'copied' ? 'Edit link copied' : linkState === 'failed' ? 'Could not make link, try again' : 'Copy their edit link'}
+        </button>
+      </div>
+      {linkUrl && (
+        <p className="text-[10px] text-gray-500 break-all">
+          Send this to {artist.name} only. Anyone with it can edit their page: {linkUrl}
+        </p>
+      )}
+      <textarea
+        value={bio}
+        onChange={(e) => setBio(e.target.value)}
+        placeholder="Bio shown on their artist page"
+        rows={3}
+        maxLength={2000}
+        className="w-full bg-[#0d1b2a] border border-white/[0.06] rounded px-2 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#f5a623]/30 resize-none"
+      />
       <div className="grid grid-cols-2 gap-2">
         <input
           value={socials}
