@@ -124,7 +124,7 @@ export const LINEUP_FALLBACK: Record<string, FallbackArtist[]> = {
     {
       id: "a623897a-ae17-47f1-b0dd-b3b7721d6bbd",
       name: "Tom Fellenz",
-      genre: "Solo Instrumental Acoustic Guitar",
+      genre: "Acoustic Rock Guitarist",
       city: "SF Bay Area",
       bio: "A dynamic acoustic guitar instrumentalist, Tom has broad performance experience across event stages, clubs, cafes, house concerts and online/virtual platforms. His sets showcase a blend of influences, with his original music styled by 70s and 80s progressive rock, smooth jazz, and acoustic folk. His playing style has a cinematic quality, having listeners say his music takes them on immersive journeys, from introspective motivation to making your mark in the world; all from one guitar.",
       photo_url: "/artists/tom-fellenz.webp",
