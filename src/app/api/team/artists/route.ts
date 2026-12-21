@@ -29,6 +29,7 @@ export async function GET(request: NextRequest) {
 const createSchema = z.object({
   name: z.string().min(1).max(200),
   genre: z.string().max(100).optional(),
+  bio: z.string().max(2000).optional(),
   city: z.string().max(100).optional(),
   status: z.enum(ARTIST_STATUSES).optional(),
   socials: z.string().max(500).optional(),
