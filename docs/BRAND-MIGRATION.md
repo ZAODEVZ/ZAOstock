@@ -31,11 +31,11 @@ no token layer to absorb it.** Most of that is now behind us.
 
 | | Measured 2026-08-22 | Measured now |
 |---|---|---|
-| `.tsx` files in `src/` | 96 | 112 |
-| Files carrying brand colour | 77 of 96 | **34 of 112** |
+| `.tsx` files in `src/` | 96 | 115 |
+| Files carrying brand colour | 77 of 96 | **34 of 115** |
 | Hardcoded brand hexes | 1,067 | **429** |
-| Light-on-dark utilities that break on a paper ground | 1,297 | **597** |
-| **Total edit sites** | ~2,364 | **~1,019** |
+| Light-on-dark utilities that break on a paper ground | 1,297 | **607** |
+| **Total edit sites** | ~2,364 | **~1,036** |
 | Files consuming the existing CSS variables | 1 | 0 |
 
 The old identity was dark: navy ground, light text. The new one is light: paper
@@ -44,7 +44,7 @@ the second number above is the one that a naive plan misses.
 
 ### Why a find-and-replace does not work
 
-Substituting the four hexes gets you a paper-coloured page with 597 pieces of
+Substituting the four hexes gets you a paper-coloured page with 607 pieces of
 white and light-grey text on it. `text-white`, `text-gray-400`, and
 `border-white/[0.08]` were all correct against navy and are invisible or
 near-invisible against `#F2E6D3`. They carry no brand hex, so every hex-based
@@ -87,7 +87,7 @@ shift - it inverted.
 
 | Surface | Files | Hexes | Notes |
 |---|---|---|---|
-| **Public site** (`src/app/**`, outside `/team`) | 52 | **0** | On tokens by name. Nothing left to migrate |
+| **Public site** (`src/app/**`, outside `/team`) | 55 | **0** | On tokens by name. Nothing left to migrate |
 | **Team dashboard** (`src/app/team/*`) | 42 | **429** | Internal. Nobody outside the team sees it |
 | Other brand surfaces | - | - | `src/app/icon.svg`, `src/app/opengraph-image.tsx` |
 

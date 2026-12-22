@@ -6,6 +6,8 @@ import { FESTIVAL } from '@/content/festival';
 import { SITE, LINEUP_NAMES, displayName } from '@/content/site';
 import { SiteShell, Section, Eyebrow, Badge, Button, Card } from '@/components/poster';
 import { LINEUP_ARTISTS } from './lineup-artists';
+import { NEXT_EDITION } from '@/content/festival';
+import { PERFORMERS_2027 } from '@/content/performers-2027';
 
 export const metadata: Metadata = {
   title: `Lineup: ${LINEUP_NAMES.length} acts, ${FESTIVAL.shortDate}, Ellsworth, Maine`,
@@ -96,6 +98,20 @@ export default function ArtistsPage() {
 
       <Section>
         <div className="max-w-[760px] space-y-6">
+          {PERFORMERS_2027.length > 0 ? (
+            <Card>
+              <Eyebrow tone="denim" className="mb-2">{NEXT_EDITION.name}</Eyebrow>
+              <h3 className="font-display text-xl font-bold text-ink-950 mb-2">
+                Meet the 2027 performers.
+              </h3>
+              <p className="text-sm text-ink-secondary m-0 mb-4">
+                {PERFORMERS_2027.map((p) => p.name).join(', ')}. Each act has a profile with music, photos and links.
+              </p>
+              <Button href="/2027/artists" size="sm">
+                See the 2027 performers
+              </Button>
+            </Card>
+          ) : null}
           <Card>
             <Eyebrow className="mb-2">Visual Art &amp; Creative Energy</Eyebrow>
             <h3 className="font-display text-xl font-bold text-ink-950 mb-2">
