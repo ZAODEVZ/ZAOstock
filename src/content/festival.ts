@@ -59,13 +59,10 @@ export const FESTIVAL: Festival = {
 };
 
 // THE NEXT EDITION. ZAOstock 2026 is over (it happened on 3 October 2026), and
-// FESTIVAL above stays as that record. Zaal, 2026-10-04: "pick september 2027
-// for zaostock 2027", then "Do 18th and we can figure out the rest later if we
-// need to move it".
+// FESTIVAL above stays as that record.
 //
-// Superseded by Zaal, 2026-11-29 (ORD-997): "Fall 2027, place to be announced".
-// The September 18 day is withdrawn, so NEXT_EDITION carries no ISO date and no
-// day: only the season label.
+// Zaal, 2026-11-29 (ORD-997): Fall 2027, place to be announced. No day is set,
+// so NEXT_EDITION carries no ISO date and no day: only the season label.
 //
 // So there are exactly two facts: the season and that the place is not set. No
 // venue, no lineup, no ticket or admission claim, and nothing is "confirmed".

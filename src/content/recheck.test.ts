@@ -24,9 +24,19 @@ import { join } from 'path';
  *
  * A failing build is the point. The alternative - a table of dates somebody is
  * supposed to read - is what already failed five times in one day.
+ *
+ * EVENT MARKERS
+ * Some claims can only be re-checked when something happens, not on a date
+ * (docs/AUDIT.md items 2 and 3 wait on Zaal running an EAS build). A date marker
+ * on those fired every month on every open PR, re-dated five times with nothing
+ * to re-check (2026-09-23 to 2026-12-12). Those claims carry
+ * `<!-- re-check-when: <what has to happen>; checked: YYYY-MM-DD -->` instead.
+ * The build never fails on its calendar, but the marker must name the event
+ * and the last real check, and that date cannot be in the future.
  */
 
 const RECHECK = /<!--\s*re-check:\s*(\d{4}-\d{2}-\d{2})\s*-->/g;
+const RECHECK_WHEN = /<!--\s*re-check-when:\s*([^;>]*?)\s*;\s*checked:\s*([^\s>]*)\s*-->/g;
 const SEARCH_DIRS = ['docs', 'src'];
 const SKIP = new Set(['node_modules', '.next', 'dist', '.git']);
 
@@ -55,6 +65,22 @@ function markers(): { file: string; date: string; line: number }[] {
       lines.forEach((text, i) => {
         for (const m of text.matchAll(RECHECK)) {
           found.push({ file, date: m[1], line: i + 1 });
+        }
+      });
+    }
+  }
+  return found;
+}
+
+/** Every event marker in the repo: the event it waits on and when it was last checked. */
+function eventMarkers(): { file: string; event: string; checked: string; line: number }[] {
+  const found: { file: string; event: string; checked: string; line: number }[] = [];
+  for (const dir of SEARCH_DIRS) {
+    for (const file of walk(dir)) {
+      const lines = readFileSync(file, 'utf8').split('\n');
+      lines.forEach((text, i) => {
+        for (const m of text.matchAll(RECHECK_WHEN)) {
+          found.push({ file, event: m[1], checked: m[2], line: i + 1 });
         }
       });
     }
@@ -101,6 +127,17 @@ describe('re-check dates', () => {
             `Do not just bump the date. The point is the re-verification.\n`
         : '',
     ).toBe(0);
+  });
+
+  it('event markers name their event and a real, past check date', () => {
+    const now = today();
+    for (const m of eventMarkers()) {
+      const where = `${m.file}:${m.line}`;
+      expect(m.event.length, `${where} re-check-when names no event`).toBeGreaterThan(0);
+      expect(/^\d{4}-\d{2}-\d{2}$/.test(m.checked), `${where} checked: must be YYYY-MM-DD`).toBe(true);
+      expect(Number.isNaN(Date.parse(m.checked)), `${where} has an unparseable checked date`).toBe(false);
+      expect(m.checked <= now, `${where} checked ${m.checked} is in the future`).toBe(true);
+    }
   });
 
   it('uses real dates', () => {

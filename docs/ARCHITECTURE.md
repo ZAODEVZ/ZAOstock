@@ -78,7 +78,7 @@ src/
   app/
     (38 non-team pages)     the festival site, plus the private /backstage/<code> sheets
     team/                   the dashboard, behind a session
-    api/                    43 route handlers
+    api/                    44 route handlers
       events/[slug]/lineup  public lineup, consumed by the mobile app
       team/*                dashboard CRUD, session-guarded
       cron/                 scheduled jobs, guarded by CRON_SECRET
@@ -210,7 +210,7 @@ the exact failure this repo now guards against.
 
 ## API conventions
 
-43 route handlers under `src/app/api`.
+44 route handlers under `src/app/api`.
 
 - **Zod on input.** `src/lib/api/parse-json.ts` is the shared parser.
 - **Rate limiting** via `src/lib/api/rate-limit.ts` on public form endpoints. Read its
@@ -233,7 +233,7 @@ the exact failure this repo now guards against.
 **The token gap, partly closed.** The brand tokens now live in a Tailwind v4
 `@theme` block in `src/app/globals.css` (`paper`, `ink`, `red`, `gold`, `denim`,
 `olive`), and 77 of 115 `.tsx` files use them. The rest still hardcode hex as Tailwind
-arbitrary values (`bg-[#0a1628]`): 422 of them across 34 of 115 `.tsx` files, as
+arbitrary values (`bg-[#0a1628]`): 429 of them across 34 of 115 `.tsx` files, as
 of 2026-10-12. [`BRAND-MIGRATION.md`](./BRAND-MIGRATION.md) has the original
 measurement.
 

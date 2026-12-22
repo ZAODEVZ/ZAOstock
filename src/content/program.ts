@@ -88,7 +88,7 @@ export const BLOCKS: Block[] = [
       { time: '16:20', label: 'Changeover', tone: 'gap' , crewFacing: true },
       { time: '16:25', label: 'LyonsDen', detail: 'Native, Electro, Reggae and Hip-hop.', tone: 'set' },
       { time: '17:05', label: 'Changeover', tone: 'gap' , crewFacing: true },
-      { time: '17:10', label: 'Tom Fellenz', detail: 'Solo Instrumental Acoustic Guitar. Last act on the outdoor bill.', tone: 'set' },
+      { time: '17:10', label: 'Tom Fellenz', detail: 'Acoustic Rock Guitarist. Last act on the outdoor bill.', tone: 'set' },
       { time: '17:50', label: 'Music ends. Closing remarks, the last ten minutes before six.', detail: 'The program had Zaal thanking everyone and sending them to Black Moon next door from six.', tone: 'gap' },
     ],
   },
