@@ -57,36 +57,36 @@ import { SiteShell, Section, TwoUp, Eyebrow, Button, Card, SectionHeader, Border
 // above"). PayPal is not offered (finance grill 28 Sep, item 10).
 
 export const metadata: Metadata = {
-  title: `Tickets, ${NEXT_EDITION.name}`,
+  title: 'Support the artists',
   description:
-    `Tickets for ${NEXT_EDITION.name} are not on sale yet. ZAOstock 2026 was free to attend. You can still chip in to support the artists.`,
+    `${NEXT_EDITION.name} is free to attend, no ticket, no gate. You can chip in to support the artists.`,
   alternates: { canonical: '/tickets' },
   openGraph: {
-    title: `Tickets | ${NEXT_EDITION.name}`,
-    description: `Tickets for ${NEXT_EDITION.name} are not on sale yet. ZAOstock 2026 was free to attend.`,
+    title: 'Support the artists',
+    description: `${NEXT_EDITION.name} is free to attend, no ticket, no gate.`,
     url: 'https://zaostock.com/tickets',
     images: [OG_IMAGE],
   },
   twitter: twitterCard(
-    `Tickets | ${NEXT_EDITION.name}`,
-    `Tickets for ${NEXT_EDITION.name} are not on sale yet. ZAOstock 2026 was free to attend.`,
+    'Support the artists',
+    `${NEXT_EDITION.name} is free to attend, no ticket, no gate.`,
   ),
 };
 
-const ASK_URL = `mailto:${SITE.contact}?subject=${encodeURIComponent(`${NEXT_EDITION.name} tickets`)}`;
+const ASK_URL = `mailto:${SITE.contact}?subject=${encodeURIComponent(NEXT_EDITION.name)}`;
 
 export default function TicketsPage() {
   return (
     <SiteShell>
       <Section first className="pt-12 sm:pt-16">
         <div className="max-w-[760px]">
-          <Eyebrow tone="denim">Not on sale yet</Eyebrow>
+          <Eyebrow tone="denim">Support</Eyebrow>
           <h1 className="font-display text-[2.75rem] leading-[1.05] tracking-[-0.01em] sm:text-h1 mt-3 mb-4">
-            {NEXT_EDITION.name} tickets.
+            {NEXT_EDITION.name} is free to attend, no ticket, no gate.
           </h1>
           <p className="text-lg text-ink-secondary measure m-0">
-            Nothing is on sale yet. ZAOstock 2026 was free to attend - no ticket, no gate. The day, the place and how
-            to get in for 2027 have not been announced. When they are, they go on this page.
+            ZAOstock 2026 was free to attend too. The day and the place for 2027 have not been announced. When they
+            are, they go on this page.
           </p>
         </div>
       </Section>
@@ -94,9 +94,9 @@ export default function TicketsPage() {
       <Section id="next">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-2">
           <Card>
-            <h3 className="font-display text-h3 text-ink-950 m-0">Hear when tickets open</h3>
+            <h3 className="font-display text-h3 text-ink-950 m-0">Hear when {NEXT_EDITION.name} is announced</h3>
             <p className="text-sm text-ink-secondary m-0 mt-1">
-              Email us and ask to be told when {NEXT_EDITION.name} tickets open.
+              Email us and ask to be told when {NEXT_EDITION.name} is announced.
             </p>
             <div className="mt-4">
               <Button href={ASK_URL} external variant="primary">
@@ -122,7 +122,7 @@ export default function TicketsPage() {
         <SectionHeader
           eyebrow="Chip in now"
           title="Support the artists."
-          lede={`These are support, not a ${NEXT_EDITION.name} ticket. Card only; crypto is below.`}
+          lede={`These are support. ${NEXT_EDITION.name} needs no ticket. Card only; crypto is below.`}
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">
           {SUPPORT_TIERS.map((tier) => (
@@ -198,13 +198,13 @@ export default function TicketsPage() {
             <SectionHeader
               eyebrow="Straight answers"
               title="What your money does and does not do."
-              lede={`Nothing here buys access to ${NEXT_EDITION.name}. In 2026 access was free.`}
+              lede={`Nothing here buys access. ${NEXT_EDITION.name} is free to attend. In 2026 access was free.`}
             />
             <BorderedList
               rows={[
-                { term: `${NEXT_EDITION.name} tickets`, detail: 'Not on sale. How to get in has not been announced.' },
+                { term: `${NEXT_EDITION.name} admission`, detail: 'Free to attend, no ticket, no gate.' },
                 { term: 'When and where', detail: 'The day and the place are not announced yet. They go on this page when they are.' },
-                { term: 'Does chipping in buy a ticket', detail: 'No. The tiers above are support only.' },
+                { term: 'Do you have to chip in to get in', detail: 'No. The tiers above are support only.' },
                 { term: 'What is the difference between them', detail: 'Only the amount.' },
                 { term: 'Other ways to give', detail: 'The tiers above take card. For crypto, give through Giveth, above.' },
                 { term: 'Questions', detail: SITE.contact },

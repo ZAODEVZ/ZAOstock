@@ -96,7 +96,7 @@ export type WatchParty = {
 export const WATCH_PARTIES: readonly WatchParty[] = [
   {
     host: 'Thy Revolution (COC Concertz)',
-    where: 'an X Space, online, all six hours (noon to 6 PM Eastern)',
+    where: 'an X Space ran online, all six hours (noon to 6 PM Eastern)',
     // The Space link only exists on the day; it appears on his profile.
     href: 'https://x.com/thyrevolution',
   },

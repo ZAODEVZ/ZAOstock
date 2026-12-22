@@ -41,8 +41,8 @@ const MUST_SEE: { name: string; note: string }[] = [
 
 const GETTING_IN: { label: string; detail: string }[] = [
   { label: 'Distance', detail: "About 25 miles / 30-40 minutes from Ellsworth via Route 3, on the Mount Desert Island / Bar Harbor side." },
-  { label: 'Cadillac Mountain reservation', detail: 'Required May 20-Oct 25, 2026 to drive to the summit ($6/vehicle, booked on Recreation.gov). 30% of slots release 90 days ahead, the rest 2 days ahead. No reservation needed if you hike or bike to the summit instead.' },
-  { label: 'Island Explorer shuttle', detail: 'Free shuttle bus around Bar Harbor and the main park destinations, running through October 12, 2026. A good way to skip the parking crunch.' },
+  { label: 'Cadillac Mountain reservation', detail: 'A reservation is required in season to drive to the summit ($6/vehicle, booked on Recreation.gov). 30% of slots release 90 days ahead, the rest 2 days ahead. No reservation needed if you hike or bike to the summit instead. Check nps.gov/acad for current reservation and shuttle dates.' },
+  { label: 'Island Explorer shuttle', detail: 'Free shuttle bus around Bar Harbor and the main park destinations. A good way to skip the parking crunch. Check nps.gov/acad for current reservation and shuttle dates.' },
 ];
 
 const EXCURSIONS: { name: string; difficulty: string; time: string; note: string }[] = [

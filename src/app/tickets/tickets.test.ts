@@ -151,9 +151,9 @@ describe('the 2027 ticket page claims nothing that is not set', () => {
     expect(src).not.toMatch(/2027-\d|\d{1,2}\/\d{1,2}\/(20)?27\b/);
   });
 
-  it('says 2027 tickets are not on sale and the tiers are not a ticket', () => {
+  it('says 2027 needs no ticket and the tiers are support only', () => {
     const src = read(TICKETS);
-    expect(src).toContain('Nothing is on sale yet.');
+    expect(src).toContain('is free to attend, no ticket, no gate.');
     expect(src).toContain('The tiers above are support only.');
   });
 

@@ -43,7 +43,7 @@ export default function ThanksPage() {
           <h1 className="font-display text-[2.75rem] leading-[1.05] tracking-[-0.01em] sm:text-h1">Thank you.</h1>
           <p className="text-lg text-ink-secondary measure">
             Your support for the ZAOstock artists is received, and your receipt is on its way by email from Stripe. If anything looks off, email{' '}
-            <a href={`mailto:${SITE.contact}?subject=ZAOstock%20ticket%20question`} className="text-denim-400 hover:text-denim-500 underline underline-offset-4">
+            <a href={`mailto:${SITE.contact}?subject=ZAOstock%20support%20question`} className="text-denim-400 hover:text-denim-500 underline underline-offset-4">
               {SITE.contact}
             </a>
             .

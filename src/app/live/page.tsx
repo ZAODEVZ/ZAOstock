@@ -153,14 +153,13 @@ export default async function LivePage() {
             <Card>
               <h3 className="font-sans font-extrabold text-h4 text-ink-950 m-0">Host one yourself</h3>
               <p className="text-sm text-ink-secondary m-0 mt-2">
-                Take the audio, put it in your room, talk over it however you like. Nobody has to ask. Tell us it is happening and it goes on
-                the list that goes out on the day.
+                Take the audio, put it in your room, talk over it however you like. Nobody has to ask.
               </p>
             </Card>
             <Card>
               <h3 className="font-sans font-extrabold text-h4 text-ink-950 m-0">In Ellsworth</h3>
               <p className="text-sm text-ink-secondary m-0 mt-2">
-                The real thing is free and all ages at {FESTIVAL.venue}. See the <a href="/program" className="text-red-700 font-bold">program</a> and the{' '}
+                The day was free and all ages at the {FESTIVAL.venue}. See the <a href="/program" className="text-red-700 font-bold">program</a> and the{' '}
                 <a href="/artists" className="text-red-700 font-bold">lineup</a>.
               </p>
             </Card>
