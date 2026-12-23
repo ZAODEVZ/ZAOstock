@@ -116,7 +116,7 @@ describe('GENERAL_PERFORMERS', () => {
   });
 
   it('never says 2027 or the next edition on a general page', () => {
-    const shown = GENERAL_PERFORMERS.map(({ missing: _missing, ...rest }) => JSON.stringify(rest)).join(' ');
+    const shown = GENERAL_PERFORMERS.map((p) => JSON.stringify({ ...p, missing: [] })).join(' ');
     expect(shown).not.toMatch(/2027/);
     const page = readFileSync(path.join(ROOT, 'src/app/performer/[slug]/page.tsx'), 'utf8');
     expect(page).not.toMatch(/NEXT_EDITION/);
