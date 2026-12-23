@@ -107,6 +107,20 @@ export const PERFORMERS_2027: readonly Performer2027[] = [
         source: 'Anuran on Spotify',
       },
       {
+        src: '/performers/2027/anuran/stage.webp',
+        width: 1280,
+        height: 853,
+        alt: 'Anuran in a frog bucket hat covered in pins, rapping into a microphone on a stage lit in blue and purple',
+        source: 'Feral Aspects',
+      },
+      {
+        src: '/performers/2027/anuran/zaostock-2026.webp',
+        width: 1280,
+        height: 960,
+        alt: 'Anuran kneeling in front in a frog bucket hat, with a group of ten people in front of ZAOstock 2026 posters on a brick wall',
+        source: 'ZAOstock 2026',
+      },
+      {
         src: '/performers/2027/anuran/glacier.webp',
         width: 1200,
         height: 1200,
@@ -120,6 +134,12 @@ export const PERFORMERS_2027: readonly Performer2027[] = [
         title: 'Anuran- Seasons (Official Music Video)',
         url: 'https://www.youtube.com/watch?v=7fdn19qdUf0',
         embed: { provider: 'youtube', videoId: '7fdn19qdUf0', title: 'Anuran- Seasons (Official Music Video)' },
+      },
+      {
+        // YouTube has a long dash after the name; site copy uses none.
+        title: 'ANURAN "Tightrope" Official Music Video',
+        url: 'https://www.youtube.com/watch?v=RQdJPDUhBsg',
+        embed: { provider: 'youtube', videoId: 'RQdJPDUhBsg', title: 'ANURAN "Tightrope" Official Music Video' },
       },
       {
         title: 'WHERE I CAME FROM.',
@@ -140,7 +160,7 @@ export const PERFORMERS_2027: readonly Performer2027[] = [
     ],
     missing: [
       'Anuran\'s OK to be listed as a ZAOstock 2027 performer before this page is published',
-      'Approved press photos in high resolution, with photographer credit (the two used now are from Spotify and Linktree)',
+      'Approved press photos in high resolution, with photographer credit (two are from Spotify and Linktree, two came from Zaal; the stage shot carries the Feral Aspects mark)',
       'An approved bio, longer than the SoundCloud line, for the `bio` field',
       'Genre and hometown as Anuran wants them printed (SoundCloud says the state of Maine)',
       'Which release to feature first, and any new release due before the festival',
