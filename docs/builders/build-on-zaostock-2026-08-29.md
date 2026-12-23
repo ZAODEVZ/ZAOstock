@@ -49,8 +49,7 @@ What exists:
 
 What is missing: an onchain ticket. Nothing on Unlock exists for ZAOstock yet.
 
-Build: an Unlock lock on Base for the Pro Ticket (and, if you like, a free key for the plain RSVP as proof of attendance), a checkout that lands on the donate page, and a key-holder view: your name on the credit list, your perks, your day-of QR. Keep the festival page words plain: "support" words, never the protocol's name on the attendee-facing surface.
-
+Build: an Unlock lock on Base for the Pro Ticket (and, if you like, a free key for the plain RSVP as proof of attendance), a checkout that lands on the donate page, and a key-holder view: your name on the credit list, your perks, your day-of QR.
 ### 3. Decentraland, with Quan
 
 What exists:
@@ -61,7 +60,7 @@ What exists:
 
 What is missing: any ZAOstock presence in Decentraland.
 
-Build: a Decentraland scene of the parklet stage that plays the 3 October stream on the big screen, carries the partner banner and the mark, and gives the online 1,000 a place to stand together. The mark and the partner logos are in the press kit below.
+Build: a Decentraland scene of the parklet stage that plays the 3 October stream on the big screen, carries the partner banner and the mark, and gives people online a place to stand together. The mark and the partner logos are in the press kit below.
 
 ### 4. A WaveWarZ front end for the event
 
@@ -125,4 +124,4 @@ Where to read more: https://zaostock.com/llms.txt (the whole site in one text fi
 
 ## How to hand it back
 
-Open a pull request to the site repo, or link your own repo and a live URL. Then reach Zaal: he opens the Space, you show it on the stream, and if it ran, it could run on 3 October 2026.
+Open a pull request to the site repo, or link your own repo and a live URL. Then reach Zaal: he opens the Space, you show it on the stream.

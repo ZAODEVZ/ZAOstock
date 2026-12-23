@@ -38,13 +38,16 @@ const RETIRED: Record<string, RegExp[]> = {
     /ticket\.zaostock\.com/,
     /\| Expected \|/,
     /"your ticket"/,
+    /if it ran, it could run/,
+    /Keep the festival page words plain/,
+    /online 1,000/,
   ],
   'src/app/contact/page.tsx': [/ticket%20question/],
   'src/app/thanks/page.tsx': [/ticket%20question/],
   'src/app/terms/page.tsx': [/ticket%20question/, /Ticket purchases/, /paid ticket/],
   'src/app/partners/page.tsx': [/Logos on the way/, /showComing/],
   'src/components/poster/PartnerTile.tsx': [/Logo coming/],
-  'src/app/acadia/page.tsx': [/May 20-Oct 25/, /October 12, 2026/],
+  'src/app/acadia/page.tsx': [/May 20-Oct 25/, /October 12, 2026/, /in season/],
 };
 
 const PRESENT: Record<string, string[]> = {
@@ -63,7 +66,7 @@ const PRESENT: Record<string, string[]> = {
   ],
   'src/app/contact/page.tsx': ['ZAOstock%20support%20question'],
   'src/app/terms/page.tsx': ['Support payments are non-refundable.', 'a support payment is a'],
-  'src/app/acadia/page.tsx': ['nps.gov/acad for current reservation and shuttle dates.'],
+  'src/app/acadia/page.tsx': ['href="https://www.nps.gov/acad"', 'for current reservation and shuttle dates.'],
 };
 
 describe('wording after ZAOstock 2026', () => {
