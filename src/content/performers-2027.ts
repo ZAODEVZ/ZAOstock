@@ -87,8 +87,9 @@ export const PERFORMERS_2027: readonly Performer2027[] = [
     inTheirWords: [
       {
         text:
-          'I am 20 year old artist from the the state of Maine. I started writing music because it helps me understand life better and cope with emotions. Trust the process keep pushing forward',
-        source: 'Anuran on SoundCloud',
+          'I am an independent artist from the state of Maine. I started writing music because it helps me understand life better and cope with emotions. Trust the process keep pushing forward',
+        // From SoundCloud, first line changed at Anuran's own request (via Zaal, 23 Dec 2026).
+        source: 'Anuran',
         url: 'https://soundcloud.com/frogtlybb-x',
       },
       {
