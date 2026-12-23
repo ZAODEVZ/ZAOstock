@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { GENERAL_PERFORMERS, getGeneralPerformer } from './performers-general';
 import { PERFORMERS_2027, embedSrc, getPerformer2027, performerJsonLd } from './performers-2027';
 
 // The 2027 performer list (iman-desk #284). Pins the rules Zaal set for it:
@@ -21,24 +22,21 @@ function frameAllowed(url: string): boolean {
   });
 }
 
+const ALL = [...PERFORMERS_2027, ...GENERAL_PERFORMERS];
+
 describe('PERFORMERS_2027', () => {
   it('has Anuran', () => {
     expect(getPerformer2027('anuran')?.name).toBe('Anuran');
   });
 
-  it('has Tom Fellenz, with the genre line Tom asked for', () => {
-    expect(getPerformer2027('tom-fellenz')?.name).toBe('Tom Fellenz');
-    expect(getPerformer2027('tom-fellenz')?.tagline).toBe('Acoustic Rock Guitarist');
-  });
-
   it('has unique, url-safe slugs', () => {
-    const slugs = PERFORMERS_2027.map((p) => p.slug);
+    const slugs = ALL.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
   it('uses only committed photos, never a hotlink', () => {
-    for (const p of PERFORMERS_2027) {
+    for (const p of ALL) {
       for (const ph of p.photos) {
         expect(ph.src.startsWith('/')).toBe(true);
         expect(existsSync(path.join(ROOT, 'public', ph.src)), ph.src).toBe(true);
@@ -49,20 +47,20 @@ describe('PERFORMERS_2027', () => {
   });
 
   it('frames only hosts the CSP frame-src allows', () => {
-    for (const p of PERFORMERS_2027) {
+    for (const p of ALL) {
       const embeds = [p.featured, ...p.releases.map((r) => r.embed)].filter(Boolean);
       for (const e of embeds) expect(frameAllowed(embedSrc(e!)), embedSrc(e!)).toBe(true);
     }
   });
 
   it('links only to https pages', () => {
-    for (const p of PERFORMERS_2027) {
+    for (const p of ALL) {
       for (const l of [...p.links, ...p.releases, ...p.inTheirWords]) expect(l.url).toMatch(/^https:\/\//);
     }
   });
 
   it('prints no date, month or set time of its own (NEXT_EDITION owns the date)', () => {
-    const shown = PERFORMERS_2027.flatMap((p) => [p.tagline ?? '', p.bio ?? '', ...p.inTheirWords.map((q) => q.text)]);
+    const shown = ALL.flatMap((p) => [p.tagline ?? '', p.bio ?? '', ...p.inTheirWords.map((q) => q.text)]);
     for (const text of shown) {
       expect(text).not.toMatch(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/);
       expect(text).not.toMatch(/\b\d{1,2}(:\d{2})?\s?(am|pm)\b/i);
@@ -70,11 +68,11 @@ describe('PERFORMERS_2027', () => {
   });
 
   it('keeps a list of what is still needed from each act', () => {
-    for (const p of PERFORMERS_2027) expect(p.missing.length).toBeGreaterThan(0);
+    for (const p of ALL) expect(p.missing.length).toBeGreaterThan(0);
   });
 
   it('has no em dash in any text the page shows', () => {
-    const shown = PERFORMERS_2027.flatMap((p) => [
+    const shown = ALL.flatMap((p) => [
       p.name,
       p.tagline ?? '',
       p.bio ?? '',
@@ -104,5 +102,23 @@ describe('2027 performers are reachable', () => {
   it('the profile and directory routes exist', () => {
     expect(existsSync(path.join(ROOT, 'src/app/2027/artist/[slug]/page.tsx'))).toBe(true);
     expect(existsSync(path.join(ROOT, 'src/app/2027/artists/page.tsx'))).toBe(true);
+  });
+});
+
+describe('GENERAL_PERFORMERS', () => {
+  it('has Tom Fellenz, with the genre line Tom asked for', () => {
+    expect(getGeneralPerformer('tom-fellenz')?.name).toBe('Tom Fellenz');
+    expect(getGeneralPerformer('tom-fellenz')?.tagline).toBe('Acoustic Rock Guitarist');
+  });
+
+  it('keeps acts who have not committed off the 2027 bill', () => {
+    for (const p of GENERAL_PERFORMERS) expect(getPerformer2027(p.slug)).toBeUndefined();
+  });
+
+  it('never says 2027 or the next edition on a general page', () => {
+    const shown = GENERAL_PERFORMERS.map(({ missing: _missing, ...rest }) => JSON.stringify(rest)).join(' ');
+    expect(shown).not.toMatch(/2027/);
+    const page = readFileSync(path.join(ROOT, 'src/app/performer/[slug]/page.tsx'), 'utf8');
+    expect(page).not.toMatch(/NEXT_EDITION/);
   });
 });

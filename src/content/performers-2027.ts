@@ -172,60 +172,6 @@ export const PERFORMERS_2027: readonly Performer2027[] = [
       'Set date, stage and set length, once the 2027 day and place are set',
     ],
   },
-  {
-    // Asked by Zaal, 23 Dec 2026. Sources: Tom's own YouTube channel and Linktree
-    // (fellenz.net), and the bio and press photo already on /artist/tom-fellenz.
-    slug: 'tom-fellenz',
-    name: 'Tom Fellenz',
-    // Tom's own wording for the genre line, 19 Dec 2026 (#522).
-    tagline: 'Acoustic Rock Guitarist',
-    inTheirWords: [
-      {
-        text:
-          'Closing out the night was a very fun experience, and I want to give serious flowers to The ZAO team for putting on this great event!',
-        source: 'Tom Fellenz on YouTube, about ZAOstock 2026',
-        url: 'https://www.youtube.com/watch?v=A2rQH3MoJd4',
-      },
-    ],
-    bio: 'A dynamic acoustic guitar instrumentalist, Tom has broad performance experience across event stages, clubs, cafes, house concerts and online/virtual platforms. His sets showcase a blend of influences, with his original music styled by 70s and 80s progressive rock, smooth jazz, and acoustic folk. His playing style has a cinematic quality, having listeners say his music takes them on immersive journeys, from introspective motivation to making your mark in the world; all from one guitar.',
-    photos: [
-      {
-        src: '/artists/tom-fellenz.webp',
-        width: 560,
-        height: 550,
-        alt: 'Tom Fellenz in glasses and a plaid shirt, looking down and playing an acoustic guitar under red stage light',
-        source: 'Tom Fellenz press kit',
-      },
-    ],
-    // The full ZAOstock 2026 set, on Tom's own channel.
-    featured: { provider: 'youtube', videoId: 'A2rQH3MoJd4', title: 'TOM FELLENZ - Live - ZAOstock 2026 - Full Set' },
-    releases: [
-      {
-        title: 'Sonic Seascape',
-        url: 'https://www.youtube.com/watch?v=RCJzaZtxRFI',
-        embed: { provider: 'youtube', videoId: 'RCJzaZtxRFI', title: 'Sonic Seascape' },
-      },
-      {
-        title: 'FLLNZ - RizzleFest 2024 Live!',
-        url: 'https://www.youtube.com/watch?v=MOeYsSqtyzg',
-        embed: { provider: 'youtube', videoId: 'MOeYsSqtyzg', title: 'FLLNZ - RizzleFest 2024 Live!' },
-      },
-    ],
-    links: [
-      { platform: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@tfellenz' },
-      { platform: 'audius', label: 'Audius', url: 'https://audius.co/fellenzmusic' },
-      { platform: 'x', label: 'X', url: 'https://x.com/fellenzmusic' },
-      { platform: 'website', label: 'fellenz.net', url: 'https://fellenz.net' },
-    ],
-    missing: [
-      'Zaal and Tom to confirm Tom is a ZAOstock 2027 performer before this page is published',
-      'Tom\'s OK on the bio, written for 2026 (it still says acoustic folk; Tom moved from Progressive Folk to Acoustic Rock)',
-      'Where to stream the Setting the Stage EP, to feature it first',
-      'A larger press photo (this one is 560 by 550), with photographer credit',
-      'Whether the FLLNZ electronic videos belong on this page or under one of the new artist names',
-      'Set date, stage and set length, once the 2027 day and place are set',
-    ],
-  },
 ];
 
 export function getPerformer2027(slug: string): Performer2027 | undefined {
@@ -247,12 +193,12 @@ export function embedHeight(embed: PerformerEmbed): number | null {
 const SITE_URL = 'https://zaostock.com';
 
 /** schema.org MusicGroup for the profile page. Only what the page shows; no event date. */
-export function performerJsonLd(p: Performer2027) {
+export function performerJsonLd(p: Performer2027, path = `/2027/artist/${p.slug}`) {
   return {
     '@context': 'https://schema.org',
     '@type': 'MusicGroup',
     name: p.name,
-    url: `${SITE_URL}/2027/artist/${p.slug}`,
+    url: `${SITE_URL}${path}`,
     ...(p.bio ? { description: p.bio } : {}),
     ...(p.photos[0] ? { image: new URL(p.photos[0].src, SITE_URL).toString() } : {}),
     sameAs: p.links.filter((l) => l.platform !== 'merch').map((l) => l.url),
