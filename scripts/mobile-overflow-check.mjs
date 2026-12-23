@@ -48,6 +48,7 @@ const PAGES = [
   ['artist-dcoop', '/artist/dcoop'],
   ['artists-2027', '/2027/artists'],
   ['artist-2027-anuran', '/2027/artist/anuran'],
+  ['performer-tom-fellenz', '/performer/tom-fellenz'],
   ['tickets', '/tickets'],
   ['acadia', '/acadia'],
   ['afterparty', '/afterparty'],

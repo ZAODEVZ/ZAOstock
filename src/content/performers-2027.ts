@@ -24,6 +24,9 @@ export type PerformerPlatform =
   | 'tiktok'
   | 'facebook'
   | 'linktree'
+  | 'x'
+  | 'audius'
+  | 'website'
   | 'merch';
 
 export interface PerformerLink {
@@ -190,12 +193,12 @@ export function embedHeight(embed: PerformerEmbed): number | null {
 const SITE_URL = 'https://zaostock.com';
 
 /** schema.org MusicGroup for the profile page. Only what the page shows; no event date. */
-export function performerJsonLd(p: Performer2027) {
+export function performerJsonLd(p: Performer2027, path = `/2027/artist/${p.slug}`) {
   return {
     '@context': 'https://schema.org',
     '@type': 'MusicGroup',
     name: p.name,
-    url: `${SITE_URL}/2027/artist/${p.slug}`,
+    url: `${SITE_URL}${path}`,
     ...(p.bio ? { description: p.bio } : {}),
     ...(p.photos[0] ? { image: new URL(p.photos[0].src, SITE_URL).toString() } : {}),
     sameAs: p.links.filter((l) => l.platform !== 'merch').map((l) => l.url),
