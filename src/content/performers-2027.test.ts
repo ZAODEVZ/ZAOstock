@@ -26,6 +26,11 @@ describe('PERFORMERS_2027', () => {
     expect(getPerformer2027('anuran')?.name).toBe('Anuran');
   });
 
+  it('has Tom Fellenz, with the genre line Tom asked for', () => {
+    expect(getPerformer2027('tom-fellenz')?.name).toBe('Tom Fellenz');
+    expect(getPerformer2027('tom-fellenz')?.tagline).toBe('Acoustic Rock Guitarist');
+  });
+
   it('has unique, url-safe slugs', () => {
     const slugs = PERFORMERS_2027.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
