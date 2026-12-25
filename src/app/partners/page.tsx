@@ -6,9 +6,8 @@ import { SiteShell, Section, Eyebrow, Button, SectionHeader, PartnerTile } from 
 
 // The partner page. Same PARTNERS list as the homepage strip and the press
 // kit, so the three cannot drift. A partner appears only when confirmed; a
-// logo appears only when the file is in public/partners/. A partner whose
-// logo is still due (City of Ellsworth) shows a "Logo coming" badge, not a
-// blank. ENTERACT and Web3Metal are not partners (Zaal, 2026-09-10). Heart of Ellsworth was
+// logo appears only when the file is in public/partners/. A partner with no
+// logo file is listed as text. ENTERACT and Web3Metal are not partners (Zaal, 2026-09-10). Heart of Ellsworth was
 // off until confirmed in writing; confirmed 2026-09-18 by their own email, now listed (src/content/site.ts).
 
 // PAST TENSE, 2026-10-04: ZAOstock 2026 happened, so the partners are listed as
@@ -32,8 +31,8 @@ export const metadata: Metadata = {
 };
 
 export default function PartnersPage() {
-  const withLogo = PARTNERS.filter((p) => p.logoSrc);
-  const coming = PARTNERS.filter((p) => !p.logoSrc);
+  // Partners with a logo first; one without a file is a text-only tile.
+  const ordered = [...PARTNERS.filter((p) => p.logoSrc), ...PARTNERS.filter((p) => !p.logoSrc)];
 
   return (
     <SiteShell>
@@ -51,20 +50,10 @@ export default function PartnersPage() {
 
       <Section id="partners">
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 m-0 p-0">
-          {withLogo.map((p) => (
+          {ordered.map((p) => (
             <PartnerTile key={p.name} partner={p} />
           ))}
         </ul>
-        {coming.length > 0 ? (
-          <>
-            <SectionHeader eyebrow="Also in" title="Logos on the way." className="mt-10 mb-4" />
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 m-0 p-0">
-              {coming.map((p) => (
-                <PartnerTile key={p.name} partner={p} showComing />
-              ))}
-            </ul>
-          </>
-        ) : null}
       </Section>
 
       <Section id="sponsor">
