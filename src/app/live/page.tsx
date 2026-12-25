@@ -127,8 +127,8 @@ export default async function LivePage() {
             <Card>
               <h3 className="font-sans font-extrabold text-h4 text-ink-950 m-0">At a watch party</h3>
               <p className="text-sm text-ink-secondary m-0 mt-2">
-                There was no single format. One channel carried clean event audio, and every host took that audio and did their own thing
-                over it, in their own room, for their own people.{' '}
+                There was no single format. The plan was one channel of clean event audio, with every host free to take it and do their own
+                thing over it, in their own room, for their own people.{' '}
                 {WATCH_PARTIES.length === 0
                   ? 'The full list of places to watch goes out on the day itself.'
                   : 'On the list:'}
