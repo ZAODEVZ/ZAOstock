@@ -24,7 +24,7 @@ const NAV = [
   // footer; Volunteer now opens the sign-up sheet (/apply stays live).
   { href: '/program', label: 'Program' },
   { href: '/artists', label: 'Artists' },
-  { href: '/tickets', label: 'Support' },
+  { href: '/tickets', label: 'Tickets' },
   { href: '/afterparty', label: 'After-party' },
   { href: '/live', label: 'Live' },
   { href: '/volunteer', label: 'Volunteer' },

@@ -146,7 +146,7 @@ describe('SITE facts', () => {
 // Bluesky, Reddit, Threads or Lens.
 describe('SOCIALS - only the five verified estate channels', () => {
   // Telegram removed 2026-09-29 on Zaal's word; it is no longer public.
-  it('lists exactly these six platforms, no more, no fewer', () => {
+  it('lists exactly these five platforms, no more, no fewer', () => {
     expect(SOCIALS.map((s) => s.platform)).toEqual([
       'X',
       'Instagram',

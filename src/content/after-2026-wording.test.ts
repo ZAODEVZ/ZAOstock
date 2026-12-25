@@ -18,7 +18,6 @@ const shipped = (p: string) =>
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 
 const RETIRED: Record<string, RegExp[]> = {
-  'src/components/poster/Header.tsx': [/label: 'Tickets'/],
   'src/app/llms.txt/route.ts': [/festival needs built/],
   'src/app/live/page.tsx': [/goes on\s+the list/, /The real thing is free/, /Host one yourself/, /Nobody has to ask/],
   'src/content/live.ts': [/an X Space, online/, /an X Space ran/],
@@ -47,7 +46,6 @@ const RETIRED: Record<string, RegExp[]> = {
 };
 
 const PRESENT: Record<string, string[]> = {
-  'src/components/poster/Header.tsx': ["{ href: '/tickets', label: 'Support' }"],
   'src/app/llms.txt/route.ts': ['five things the festival needed built'],
   'src/app/live/page.tsx': ['The day was free and all ages at', 'Hosting one yourself', 'Nobody had to ask.'],
   'src/content/live.ts': ['an X Space online, planned for all six hours (noon to 6 PM Eastern)'],

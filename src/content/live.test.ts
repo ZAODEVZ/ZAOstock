@@ -117,7 +117,7 @@ describe('watch parties', () => {
 
   it('describes the format Zaal actually settled on, not a moderated single room', () => {
     const src = read(LIVE);
-    expect(src).toContain('One channel carries clean event audio');
+    expect(src).toContain('One channel carried clean event audio');
     expect(src).toContain('Hosting one yourself');
   });
 });
