@@ -27,3 +27,23 @@ describe('error and not-found pages after ZAOstock 2026', () => {
     expect('The festival is {FESTIVAL.dateLabel} at the').toMatch(STILL_AHEAD);
   });
 });
+
+// The paste-ready blurbs on /brand are what other people copy, so they must
+// read as a festival that has happened.
+describe('brand blurbs after ZAOstock 2026', () => {
+  const block = read('brand/page.tsx').match(/const COPY_BLOCKS = \[(.*?)\];/)?.[1] ?? '';
+  const blurbs = [...block.matchAll(/text: `(.*?)`,/g)].map((m) => m[1]);
+  const UPCOMING = /returns to|ZAOstock is a free|evening continues|There is no ticket|stage wraps|night moves/;
+
+  it('finds all three blurbs', () => {
+    expect(blurbs).toHaveLength(3);
+  });
+
+  it('each one puts the 2026 day in the past', () => {
+    for (const blurb of blurbs) {
+      expect(blurb).toMatch(/^ZAOstock 2026 /);
+      expect(blurb).toMatch(/\b(?:held|was|happened)\b/);
+      expect(blurb).not.toMatch(UPCOMING);
+    }
+  });
+});
