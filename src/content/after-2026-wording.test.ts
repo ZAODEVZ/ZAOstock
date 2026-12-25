@@ -4,9 +4,9 @@ import path from 'node:path';
 import { SOCIALS } from './site';
 
 // ORD-2476, Dec 22 receipt, section 2: words that still read as if ZAOstock
-// 2026 had not happened, or as if 2027 sold tickets. ZAOstock 2027 is Fall
-// 2027, place to be announced, free, no ticket, no gate. The /press line about
-// Black Moon is left alone on purpose: the door charge is unconfirmed.
+// 2026 had not happened. The /press line about Black Moon is left alone on
+// purpose: the door charge is unconfirmed. The /tickets admission wording and
+// the /terms refund sentence are Zaal's call and are not pinned here.
 
 // Line endings normalised and comments dropped, so only shipped words count.
 const shipped = (p: string) =>
@@ -19,17 +19,9 @@ const shipped = (p: string) =>
 
 const RETIRED: Record<string, RegExp[]> = {
   'src/components/poster/Header.tsx': [/label: 'Tickets'/],
-  'src/app/tickets/page.tsx': [
-    /Tickets[,|] \$\{/,
-    /Tickets for /,
-    /\} tickets/,
-    /Not on sale/,
-    /Nothing is (on sale )?yet/,
-    /Hear when tickets open/,
-  ],
-  'src/app/llms.txt/route.ts': [/2027 tickets/],
-  'src/app/live/page.tsx': [/goes on\s+the list/, /The real thing is free/],
-  'src/content/live.ts': [/an X Space, online/],
+  'src/app/llms.txt/route.ts': [/festival needs built/],
+  'src/app/live/page.tsx': [/goes on\s+the list/, /The real thing is free/, /Host one yourself/, /Nobody has to ask/],
+  'src/content/live.ts': [/an X Space, online/, /an X Space ran/],
   'docs/builders/build-on-zaostock-2026-08-29.md': [
     /can use on 3 October\./,
     /what runs on 3 October/,
@@ -41,32 +33,42 @@ const RETIRED: Record<string, RegExp[]> = {
     /if it ran, it could run/,
     /Keep the festival page words plain/,
     /online 1,000/,
+    /festival needs\n/,
+    /ZAOstock is a free, one-day/,
+    /street clears at six/,
+    /hosts its own evening/,
   ],
   'src/app/contact/page.tsx': [/ticket%20question/],
   'src/app/thanks/page.tsx': [/ticket%20question/],
-  'src/app/terms/page.tsx': [/ticket%20question/, /Ticket purchases/, /paid ticket/],
+  'src/app/terms/page.tsx': [/ticket%20question/],
   'src/app/partners/page.tsx': [/Logos on the way/, /showComing/],
   'src/components/poster/PartnerTile.tsx': [/Logo coming/],
-  'src/app/acadia/page.tsx': [/May 20-Oct 25/, /October 12, 2026/, /in season/],
+  'src/app/acadia/page.tsx': [/May 20-Oct 25/, /October 12, 2026/, /can need a reservation/, /\(see below\)/],
 };
 
 const PRESENT: Record<string, string[]> = {
   'src/components/poster/Header.tsx': ["{ href: '/tickets', label: 'Support' }"],
-  'src/app/tickets/page.tsx': [
-    'Support the artists',
-    'is free to attend, no ticket, no gate.',
-    'Hear when {NEXT_EDITION.name} is announced',
-  ],
-  'src/app/live/page.tsx': ['The day was free and all ages at'],
-  'src/content/live.ts': ['an X Space ran online, all six hours'],
+  'src/app/llms.txt/route.ts': ['five things the festival needed built'],
+  'src/app/live/page.tsx': ['The day was free and all ages at', 'Hosting one yourself', 'Nobody had to ask.'],
+  'src/content/live.ts': ['an X Space online, planned for all six hours (noon to 6 PM Eastern)'],
   'src/app/media/page.tsx': ['Before the day (archive, Sep to Oct 2026)'],
   'docs/builders/build-on-zaostock-2026-08-29.md': [
     'could use on 3 October 2026',
     'https://zaostock.com/volunteer',
+    '## Five things the festival needed',
+    'ZAOstock 2026 was a free, one-day',
   ],
   'src/app/contact/page.tsx': ['ZAOstock%20support%20question'],
-  'src/app/terms/page.tsx': ['Support payments are non-refundable.', 'a support payment is a'],
-  'src/app/acadia/page.tsx': ['href="https://www.nps.gov/acad"', 'for current reservation and shuttle dates.'],
+  'src/app/terms/page.tsx': ['ZAOstock%20support%20question'],
+  'src/app/acadia/page.tsx': [
+    'href="https://www.nps.gov/acad"',
+    'for current reservation and shuttle dates.',
+    'required if driving in season (see Getting in, above)',
+    'needs a reservation in season',
+    'In 2026 that was May 20 to October 25.',
+    'Free seasonal shuttle bus',
+    'In 2026 it ran from May 20 to October 12, with most routes starting June 23.',
+  ],
 };
 
 describe('wording after ZAOstock 2026', () => {

@@ -53,7 +53,7 @@ ZAOstock was the first ZAO Festivals event in Maine, after ZAO-PALOOZA (New York
 
 ## Next edition
 
-${nextEditionLine()} It is free to attend, no ticket, no gate. The day has not been announced.
+${nextEditionLine()} Nothing else about it is set.
 
 ## Lineup
 
@@ -79,14 +79,14 @@ Every car heading to Acadia National Park passes through. Downtown is newly on t
 
 - https://zaostock.com - overview, the day, the lineup, partners, the series
 - https://zaostock.com/program - the published running order of the day
-- https://zaostock.com/tickets - support the artists; ZAOstock 2027 is free to attend, no ticket, no gate; support tiers at ${TIER_PRICES}
+- https://zaostock.com/tickets - ZAOstock 2027 tickets: not on sale yet, how to get in not announced; support tiers at ${TIER_PRICES}
 - https://zaostock.com/live - watch the replay of the day
 - https://zaostock.com/media - press coverage and each act's socials
 - https://zaostock.com/partners - every partner, with logos
 - https://zaostock.com/press - press kit: facts, badge files, partner logos, contact
 - https://zaostock.com/sponsor - who backed 2026, who we are, a contact line for a future edition
 - https://zaostock.com/meetings - how to reach the team
-- https://zaostock.com/build - the builder kit: five things the festival needs built and how to show them live
+- https://zaostock.com/build - the builder kit: five things the festival needed built and how to show them live
 - https://zaostock.com/musicians - for musicians; submit music any time at /musicians/submit (open all year, no closing date)
 - https://zaostock.com/artists - lineup directory and artist profiles
 - https://zaostock.com/volunteer - the volunteer sign-up sheet for ZAOstock 2027, reopened 2026-10-08; place and times not set yet, people email to put their name down (/apply stays closed)

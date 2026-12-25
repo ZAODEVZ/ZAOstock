@@ -151,9 +151,9 @@ export default async function LivePage() {
               ) : null}
             </Card>
             <Card>
-              <h3 className="font-sans font-extrabold text-h4 text-ink-950 m-0">Host one yourself</h3>
+              <h3 className="font-sans font-extrabold text-h4 text-ink-950 m-0">Hosting one yourself</h3>
               <p className="text-sm text-ink-secondary m-0 mt-2">
-                Take the audio, put it in your room, talk over it however you like. Nobody has to ask.
+                Anyone could take the audio, put it in their own room and talk over it. Nobody had to ask.
               </p>
             </Card>
             <Card>

@@ -12,7 +12,7 @@
 > is current; anything above it that still reads as a live battle window is
 > the August brief.
 
-ZAOstock is a free, one-day, artist-built music festival on Franklin Street in downtown Ellsworth, Maine, Saturday 3 October 2026. Seven acts played the parklet stage, music from noon until the street clears at six; Black Moon Public House next door hosts its own evening after that. Produced by ZAO Festivals, the events arm of The ZAO. Everything below is real, on disk, and yours to build on.
+ZAOstock 2026 was a free, one-day, artist-built music festival on Franklin Street in downtown Ellsworth, Maine, Saturday 3 October 2026. Seven acts played the parklet stage, music from noon until the street cleared at six; Black Moon Public House next door hosted its own evening after that. Produced by ZAO Festivals, the events arm of The ZAO. Everything below is real, on disk, and yours to build on.
 
 ## The loop: build, then call Zaal
 
@@ -23,7 +23,7 @@ You do not need to wait for the closing Space. When you have something to show, 
 - The battle itself trades at https://wavewarz.com
 - Format, judging signals and prizes: https://zabalgamez.com/august
 
-## Five things the festival needs
+## Five things the festival needed
 
 Pick one. Each track lists what already exists, what is missing, and where your build plugs in. None of them is a toy: the thing you build was meant to run on 3 October 2026 if it worked.
 
@@ -94,7 +94,7 @@ Build: a ZAOstock collaboration board on POIDH: each open task (a photo set of e
 | Date | Saturday 3 October 2026 |
 | Where | Franklin Street Parklet, Ellsworth, Maine; Black Moon Public House next door from six |
 | Cost | Free. Optional support at $1, $20 or $50 on /tickets |
-| Music | Seven acts played, noon to six, one stage. The street clears at six. Black Moon next door hosts its own evening after that, on their stage and their licence |
+| Music | Seven acts played, noon to six, one stage. The street cleared at six. Black Moon next door hosted its own evening after that, on their stage and their licence |
 | Lineup | All seven are public: The Crown Vics, OPEN X, Grass Rug, Michael Anderson, DCoop, LyonsDen, Tom Fellenz. Running order at https://zaostock.com/program. There is no reveal date |
 | Set times | **Not public, and not in any API.** The order is public, the clock is not. Each act reads its own time on its own backstage page. If you are building anything that shows a schedule, build it around the order |
 | Partners | City of Ellsworth, Black Moon Public House, Star 97.7, Wallace Events, WaveWarZ, COC Concertz, Bomb Squad, WE THE MEDIA, Heart of Ellsworth |
