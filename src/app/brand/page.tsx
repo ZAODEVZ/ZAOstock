@@ -221,15 +221,15 @@ const SOCIAL: Asset[] = [
 const COPY_BLOCKS = [
   {
     label: 'Short (social bio, ~150 chars)',
-    text: `ZAOstock - ${LINEUP_NAMES.length} acts, ${FESTIVAL.dateLabel}, ${FESTIVAL.venue}, ${FESTIVAL.city}. ${FESTIVAL.admission}.`,
+    text: `ZAOstock 2026 - ${LINEUP_NAMES.length} acts, held ${FESTIVAL.dateLabel}, ${FESTIVAL.venue}, ${FESTIVAL.city}. ${FESTIVAL.admission}.`,
   },
   {
     label: 'Medium (one paragraph)',
-    text: `ZAOstock is a free, independent music festival on ${FESTIVAL.dateLabel} at the ${FESTIVAL.venue} in ${FESTIVAL.city} - ${LINEUP_NAMES.length} acts, ${FESTIVAL.window}, ${FESTIVAL.admission.toLowerCase()}. The evening continues at ${FESTIVAL.afterParty.name}, ${FESTIVAL.afterParty.note}.`,
+    text: `ZAOstock 2026 was a free, independent music festival on ${FESTIVAL.dateLabel} at the ${FESTIVAL.venue} in ${FESTIVAL.city} - ${LINEUP_NAMES.length} acts, ${FESTIVAL.window}, ${FESTIVAL.admission.toLowerCase()}. The evening continued at ${FESTIVAL.afterParty.name}, ${FESTIVAL.afterParty.note}.`,
   },
   {
     label: 'Long (press-style)',
-    text: `ZAOstock returns to ${FESTIVAL.city} on ${FESTIVAL.dateLabel}, bringing ${LINEUP_NAMES.length} independent acts to the ${FESTIVAL.venue} for a free, all-ages afternoon of music, ${FESTIVAL.window}. There is no ticket cost and no gate. When the outdoor stage wraps, the night moves ${FESTIVAL.afterParty.note} to ${FESTIVAL.afterParty.name} for the official after-party. ZAOstock is built and run by an independent community of musicians and digital creators - not a label, not a venue chain.`,
+    text: `ZAOstock 2026 happened in ${FESTIVAL.city} on ${FESTIVAL.dateLabel}, bringing ${LINEUP_NAMES.length} independent acts to the ${FESTIVAL.venue} for a free, all-ages afternoon of music, ${FESTIVAL.window}. There was no ticket cost and no gate. When the outdoor stage wrapped, the night moved ${FESTIVAL.afterParty.note} to ${FESTIVAL.afterParty.name} for the official after-party. ZAOstock is built and run by an independent community of musicians and digital creators - not a label, not a venue chain.`,
   },
 ];
 

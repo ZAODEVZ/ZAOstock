@@ -26,8 +26,8 @@ export default function Error({
         </p>
         <h1 className="mt-4 font-display font-normal text-[2.75rem] leading-[1.05] tracking-[-0.01em] sm:text-h1">Off-key for a sec.</h1>
         <p className="mt-4 text-lg text-ink-secondary">
-          Something went wrong on our end. The festival is still on: October 3, 2026 at the
-          Franklin Street Parklet in Ellsworth, Maine.
+          Something went wrong on our end. ZAOstock 2026 is over. The day for ZAOstock 2027 has
+          not been announced.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button
