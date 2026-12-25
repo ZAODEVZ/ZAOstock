@@ -29,10 +29,12 @@ describe('GET /llms.txt', () => {
     expect(text).not.toMatch(/about 30 minutes each/i);
   });
 
-  it('states the next edition from NEXT_EDITION, and nothing else about it', async () => {
+  it('states the next edition from NEXT_EDITION, free, with no day announced', async () => {
     const text = await content();
     expect(text).toContain(nextEditionLine());
-    expect(text).toContain('Nothing else about it is set.');
+    expect(text).toContain('It is free to attend, no ticket, no gate. The day has not been announced.');
+    // The volunteer sheet and 2027 performer pages are public, so "nothing else" was not true.
+    expect(text).not.toContain('Nothing else about it is set');
   });
 
   it('names how many acts played, sourced from PLAYED_NAMES, never the size of the bill', async () => {

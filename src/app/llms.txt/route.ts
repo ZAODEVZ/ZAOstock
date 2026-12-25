@@ -53,7 +53,7 @@ ZAOstock was the first ZAO Festivals event in Maine, after ZAO-PALOOZA (New York
 
 ## Next edition
 
-${nextEditionLine()} It is free to attend, no ticket, no gate. Nothing else about it is set.
+${nextEditionLine()} It is free to attend, no ticket, no gate. The day has not been announced.
 
 ## Lineup
 
