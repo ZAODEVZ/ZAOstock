@@ -15,7 +15,7 @@ export default function NotFound() {
           <Eyebrow tone="denim">ZAO Festivals presents ZAOstock</Eyebrow>
           <h1 className="font-display font-normal text-[2.75rem] leading-[1.05] tracking-[-0.01em] sm:text-h1 mt-4">Lost the beat.</h1>
           <p className="text-lg text-ink-secondary mt-4 measure">
-            That page does not exist. The festival is {FESTIVAL.dateLabel} at the {FESTIVAL.venue} in {FESTIVAL.city}.
+            That page does not exist. ZAOstock 2026 happened on {FESTIVAL.dateLabel} at the {FESTIVAL.venue} in {FESTIVAL.city}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/program" variant="primary">Program</Button>

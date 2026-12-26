@@ -19,17 +19,17 @@ export const metadata: Metadata = {
   // suffix - a plain string here would double to "Build on ZAOstock |
   // ZAOstock" under the root layout's template (measured live 2026-09-17).
   title: { absolute: 'Build on ZAOstock' },
-  description: 'Five things the festival needs built, what exists, where it plugs in, and how to show it live: the builder kit for ZAOstock 2026.',
+  description: 'Five things the festival needed built, what exists, where it plugs in, and how to show it live: the builder kit for ZAOstock 2026.',
   alternates: { canonical: '/build' },
   openGraph: {
     title: 'Build on ZAOstock',
-    description: 'Five things the festival needs built, what exists, where it plugs in, and how to show it live.',
+    description: 'Five things the festival needed built, what exists, where it plugs in, and how to show it live.',
     url: 'https://zaostock.com/build',
     images: [OG_IMAGE],
   },
   twitter: twitterCard(
     'Build on ZAOstock',
-    'Five things the festival needs built, what exists, where it plugs in, and how to show it live.',
+    'Five things the festival needed built, what exists, where it plugs in, and how to show it live.',
   ),
 };
 
