@@ -17,6 +17,10 @@
 // /live page itself, so the stage sits inside the page. It will expire too.
 // The permanent fix is the per-act sets on YouTube (iman-desk #64); when those
 // exist, swap this list for them. replay.test.ts keeps the shape honest.
+//
+// 2026-12-28: the same whole-day recording is on Zaal's YouTube channel (public,
+// embedding allowed, 26146 s), and YouTube does not expire it. The list points
+// there now, so the replay no longer depends on a Twitch copy.
 
 export type ReplayProvider = 'twitch' | 'youtube';
 
@@ -36,7 +40,7 @@ export type ReplayPart = {
 };
 
 export const REPLAY_PARTS: readonly ReplayPart[] = [
-  { part: 1, id: '2890835848', title: 'ZAOstock Music Festival Live', length: '7:15:48', window: 'The whole day, from noon' },
+  { part: 1, provider: 'youtube', id: 'WgXIR3ooIno', title: 'ZAOstock Music Festival Live', length: '7:15:46', window: 'The whole day, from noon' },
 ];
 
 /** The line under the player. Says what this list is, so it changes with the list. */

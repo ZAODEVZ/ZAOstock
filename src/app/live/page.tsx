@@ -99,7 +99,7 @@ export default async function LivePage() {
         </div>
         <p className="text-sm text-ink-secondary m-0 mt-3">
           <span className="font-sans font-extrabold text-ink-950">Nothing playing?</span> The live stream is offline now that the day is over; the recording above
-          plays from Twitch, which keeps past broadcasts for a limited time.
+          plays from {replayHostName(REPLAY_PARTS[0])}.
         </p>
         {fallbackHref ? (
           <p className="text-sm text-ink-secondary m-0 mt-2">

@@ -17,8 +17,8 @@ describe('the recorded festival', () => {
     expect(new Set(REPLAY_PARTS.map((p) => p.id)).size).toBe(REPLAY_PARTS.length);
   });
 
-  it('does not list the six zaofestivals broadcasts that Twitch deleted (measured 2026-10-12)', () => {
-    const expired = ['2890837517', '2890841510', '2890850258', '2890857550', '2890969100', '2891031137'];
+  it('does not list a broadcast that Twitch deleted (six measured 2026-10-12, the last one 2026-12-28)', () => {
+    const expired = ['2890837517', '2890841510', '2890850258', '2890857550', '2890969100', '2891031137', '2890835848'];
     expect(REPLAY_PARTS.filter((p) => expired.includes(p.id))).toEqual([]);
   });
 
