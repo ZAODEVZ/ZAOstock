@@ -3,10 +3,13 @@ import { OG_IMAGE, twitterCard } from '@/lib/meta';
 import Image from 'next/image';
 import EllsworthVideo from '@/components/EllsworthVideo';
 import Link from 'next/link';
-import { FESTIVAL, NEXT_EDITION, nextEditionLine } from '@/content/festival';
-import { SITE, PLAYED_NAMES, LINEUP_NAMES_NOTE, PARTNERS, ELLSWORTH, displayName } from '@/content/site';
+import { FESTIVAL, NEXT_EDITION } from '@/content/festival';
+import { SITE, PLAYED_NAMES, PARTNERS, ELLSWORTH } from '@/content/site';
 import { SiteShell } from '@/components/poster';
 import { HomeHero } from './HomeHero';
+import { StageHero } from './StageHero';
+import { ACT_CLIPS, STAGE_RECORDING } from '@/content/act-clips';
+import { REPLAY_PARTS, replayPartEmbedSrc, replayProvider } from '@/content/replay';
 import { RadioPlayer } from '@/components/RadioPlayer';
 import { RADIO_SESSIONS, STAR_977_URL } from '@/content/media';
 import s from './home.module.css';
@@ -31,8 +34,11 @@ import { EventJsonLd } from '@/components/EventJsonLd';
 // PAST TENSE, 2026-10-04. ZAOstock 2026 happened on 3 October (Zaal: "pushing
 // eveything zaostock to the past"). The page is now the record of the day: no
 // RSVP, no countdown, no rain-or-shine badge. The calls to action are "Watch the
-// replay" (/live) and "Support the artists" (/tickets). The FESTIVAL DAY BANNER
-// at the top is owned by another change and is left as it was.
+// replay" (/live) and "Support the artists" (/tickets).
+//
+// REPLAY FIRST, 2026-12-28. The old first screen still read like an event to
+// come: the venue as the headline, the date under it. It now opens on the stage,
+// playable (StageHero), then the artists, then 2027 over Candy's balloon flight.
 //
 // Reads nothing from the database, so it prerenders and needs no env to render.
 
@@ -53,20 +59,6 @@ export const metadata: Metadata = {
   ),
 };
 
-// The bill in running order, split into three panels. Names only: set times
-// live in one public place, /program.
-//
-// Closing is the last THREE acts, not two - Zaal, relayed 2026-09-19: "Just
-// move dcoop", matching his 14 Sept headliners ruling and the Day 270
-// newsletter edition, which already treats DCoop/LyonsDen/Fellenz as one
-// closing block. Grouping label only: the running order stays 1-8, /program
-// is untouched, still no times anywhere.
-const PANELS = [
-  { kicker: 'Opening', img: '/brand/elements/acoustic_guitar_yellow.webp', acts: PLAYED_NAMES.slice(0, 3) },
-  { kicker: 'The afternoon', img: '/brand/home/electric_guitar_blue_semihollow.webp', acts: PLAYED_NAMES.slice(3, -3) },
-  { kicker: 'Closing', img: '/brand/home/vintage_microphone_with_cable.webp', acts: PLAYED_NAMES.slice(-3) },
-] as const;
-
 // Past tense (2026-10-04): the 2026 sheet and RSVP are closed, so each card
 // now points at what is still open - the replay, the support tiers, a thank-you
 // to the crew, and the contact lines.
@@ -77,66 +69,76 @@ const PLUG_IN = [
   { n: '04', who: 'Sponsors & press', what: 'Get in touch', href: '/sponsor' },
 ] as const;
 
+/** The whole day, for the stage. It opens after a press, so YouTube may start it at once. */
+const DAY = REPLAY_PARTS[0];
+const PLAY_NOW = replayProvider(DAY) === 'youtube' ? '&autoplay=1' : '';
+const FULL_DAY = {
+  src: replayPartEmbedSrc(DAY) + PLAY_NOW,
+  /** Only when the recording opens later than its first second. */
+  fromZero: DAY.startAt ? replayPartEmbedSrc(DAY, true) + PLAY_NOW : undefined,
+  title: DAY.title,
+  length: DAY.length,
+};
+
 export default function HomePage() {
   return (
     <SiteShell>
       <EventJsonLd />
-      {/* AFTER THE DAY. Replaces the 3 October "ZAOstock is today" banner
-          (Zaal, 2026-10-03, relayed by the seat: prepare the post-festival flip). */}
-      <div className="bg-denim-600 text-onfill">
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3">
-          <p className="m-0 font-sans font-extrabold text-base sm:text-lg">
-            Thank you, Ellsworth. ZAOstock 2026 is a wrap.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/live" className="inline-flex items-center rounded-pill bg-onfill px-[18px] py-[9px] text-sm font-bold uppercase tracking-[0.08em] text-ink-950 hover:bg-paper-200">
-              Watch the replay
-            </Link>
-            <Link href="/tickets" className="inline-flex items-center rounded-pill border-[1.5px] border-onfill px-[18px] py-[9px] text-sm font-bold uppercase tracking-[0.08em] text-onfill hover:bg-onfill/10">
-              Support the artists
-            </Link>
-          </div>
-        </div>
-      </div>
       <div className={s.home}>
-        {/* 1. The flight down Franklin Street */}
-        <HomeHero>
-          <div className={`${s.tagrow} ${s.anim} ${s.d1}`}>
-            <span>Held {FESTIVAL.shortDate}</span>
-            <span>Free entry</span>
-            <span>All ages</span>
-          </div>
-          <Image
-            className={`${s.logo} ${s.anim} ${s.d2}`}
-            src="/brand/home/zaostock_logo_new.webp"
-            alt="ZAOstock 2026: the word ZAOSTOCK set in the antlers of a gold moose."
-            width={1000}
-            height={1000}
-            priority
-          />
-          <h1 className={`${s.display} ${s.big} ${s.anim} ${s.d3}`}>
-            {/* Search and screen readers get the festival, not just the venue:
-                the visible H1 names the parklet, which alone ranks for nothing
-                anyone searches (SEO audit 2026-09-29). */}
-            <span className="sr-only">ZAOstock 2026, a free music festival in Ellsworth, Maine, at the </span>
-            Franklin St{' '}
-            <br />
-            <em>Parklet</em>
-          </h1>
-          <div className={`${s.details} ${s.anim} ${s.d4}`}>
-            Ellsworth, Maine &nbsp;&bull;&nbsp; <b>{FESTIVAL.dateLabel}</b> &nbsp;&bull;&nbsp; Free and all ages
-          </div>
-          <div className={`${s.cta} ${s.anim} ${s.d4}`} style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <Link href="/live" className={s.btn}>
-              Watch the replay
-            </Link>
-            <Link href="/tickets" className={`${s.btn} ${s.ghost}`}>
-              Support the artists
-            </Link>
-          </div>
-        </HomeHero>
+        {/* 1. The day itself, playable */}
+        <StageHero acts={ACT_CLIPS} recording={STAGE_RECORDING} full={FULL_DAY} day={FESTIVAL.dateLabel} place={FESTIVAL.city} />
 
-        {/* 2. The day */}
+        {/* 2. The artists */}
+        <section className={s.section} id="lineup">
+          <div className={s.wrap}>
+            <h2 className={s.title}>
+              Who <em>played</em>
+            </h2>
+            <p className={s.lede}>
+              {PLAYED_NAMES.length} independent acts, one stage, back to back. Open an act for its story and links, or{' '}
+              <Link href="/tickets" className={s.link}>
+                support the artists
+              </Link>
+              .
+            </p>
+            <ul className={s.acts}>
+              {ACT_CLIPS.map((a) => ({ ...a, img: a.still })).map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/artist/${p.slug}`} className={s.act}>
+                    <Image src={p.img} alt="" width={1034} height={582} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 560px" />
+                    <span className={s.actText}>
+                      <strong>{p.name}</strong>
+                      <span>{p.genre}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 3. What is next, over the balloon flight. Season and place only: nothing
+            else is set (NEXT_EDITION). */}
+        <div id="next">
+          <HomeHero>
+            <h2 className={`${s.display} ${s.big}`}>
+              Next: <em>{NEXT_EDITION.name}</em>
+            </h2>
+            <div className={s.details}>
+              <b>{NEXT_EDITION.dateLabel}</b>. {NEXT_EDITION.place}.
+            </div>
+            <div className={s.cta} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+              <Link href="/musicians" className={s.btn}>
+                I want to play
+              </Link>
+              <Link href="/sponsor" className={`${s.btn} ${s.onPhoto}`}>
+                I want to sponsor
+              </Link>
+            </div>
+          </HomeHero>
+        </div>
+
+        {/* 4. The day */}
         <section className={s.section} id="day">
           <div className={s.wrap}>
             <div className={s.dayWrap}>
@@ -162,46 +164,6 @@ export default function HomePage() {
                   <Image src="/brand/elements/sign_franklin_st_parklet.webp" alt={`A ${FESTIVAL.venue} street sign`} width={620} height={350} unoptimized />
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. The lineup */}
-        <section className={`${s.section} ${s.tint}`} id="lineup">
-          <div className={s.wrap}>
-            <div className={s.kicker}>Artist-built</div>
-            <h2 className={s.title}>
-              The <em>lineup</em>
-            </h2>
-            <p className={s.lede}>
-              {PLAYED_NAMES.length} independent acts played back to back on one stage. {LINEUP_NAMES_NOTE}{' '}
-              <Link href="/program" className={s.link}>
-                The running order
-              </Link>
-            </p>
-            <div className={s.lineupWrap}>
-              {PANELS.map((p) => (
-                <div key={p.kicker} className={s.panel}>
-                  {/* next/image, not a raw <img>: measured on the live site
-                      2026-10-01, these three were the only images on the page
-                      without loading="lazy", so every mobile visitor on cell
-                      service downloaded all of them before scrolling - 40 KB
-                      (acoustic_guitar_yellow) + 83 KB (electric_guitar_blue_
-                      semihollow) + 37 KB (vintage_microphone_with_cable) = 160
-                      KB of the initial payload, for images that sit two
-                      screens down. Through /_next/image at w=640&q=75 the
-                      microphone is 15 KB. width/height are required by
-                      next/image; the CSS crops it, so only the ratio matters. */}
-                  <Image src={p.img} alt="" width={640} height={640} />
-                  <div className={s.fade} />
-                  <div className={s.panelTxt}>
-                    <div className={s.kicker}>{p.kicker}</div>
-                    {p.acts.map((a) => (
-                      <h3 key={a}>{displayName(a)}</h3>
-                    ))}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -344,11 +306,6 @@ export default function HomePage() {
                 Support the artists
               </Link>
             </div>
-            {/* The next edition: the date and nothing else is set. Read from
-                NEXT_EDITION so a move changes one file. */}
-            <p className={s.lede} style={{ margin: '0 auto', color: 'inherit', fontWeight: 700 }}>
-              {nextEditionLine()}
-            </p>
             <Image className={s.brush} src="/brand/home/zaostock_brush_lettering_black.webp" alt="ZAOstock" width={700} height={235} unoptimized />
             <Link href="/festivals" className={s.link} style={{ color: 'inherit', fontSize: 14 }}>
               What came before: the ZAO Festivals series

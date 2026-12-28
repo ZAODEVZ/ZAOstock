@@ -91,7 +91,6 @@ const CASES: Case[] = [
   // 16px padding round a 13px line: the glyphs sit in the middle ~30% of the pill.
   { name: 'RSVP button', text: ['.btn'], fill: ['.btn'], band: [0.35, 0.65] },
   { name: 'section kicker', text: ['.kicker'], fill: ['.kicker'] },
-  { name: 'lineup panel kicker', text: ['.kicker', '.panelTxt .kicker'], fill: ['.kicker', '.panelTxt .kicker'] },
   { name: 'Ellsworth kicker', text: ['.kicker', '.ellCopy .kicker'], fill: ['.kicker', '.ellCopy .kicker'] },
   { name: 'closing kicker', text: ['.kicker', '.close .kicker'], fill: ['.kicker', '.close .kicker'] },
   { name: 'plug-in card on hover', text: ['.plugCard:hover *'], fill: ['.plugCard:hover'] },

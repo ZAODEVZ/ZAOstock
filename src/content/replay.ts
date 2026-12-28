@@ -35,12 +35,20 @@ export type ReplayPart = {
   title: string;
   /** Running length as the host shows it. */
   length: string;
+  /**
+   * Second to open at, when the recording begins with something other than the
+   * festival. YouTube only. The player always offers the very beginning too.
+   */
+  startAt?: number;
   /** Roughly when in the day, Eastern. Approximate by construction. */
   window: string;
 };
 
 export const REPLAY_PARTS: readonly ReplayPart[] = [
-  { part: 1, provider: 'youtube', id: 'WgXIR3ooIno', title: 'ZAOstock Music Festival Live', length: '7:15:46', window: 'The whole day, from noon' },
+  // startAt 630, read off the player 2026-12-28: until then the picture is a shared
+  // web page ("zaofestivals is offline", then a small player with a network error).
+  // From 10:30 the stage fills the picture, with the first act playing.
+  { part: 1, provider: 'youtube', id: 'WgXIR3ooIno', startAt: 630, title: 'ZAOstock Music Festival Live', length: '7:15:46', window: 'The whole day, from noon' },
 ];
 
 /** The line under the player. Says what this list is, so it changes with the list. */
@@ -84,8 +92,11 @@ export function replayHostName(p: Pick<ReplayPart, 'provider'>): string {
 }
 
 /** The iframe src for a part, whichever host it is on. */
-export function replayPartEmbedSrc(p: Pick<ReplayPart, 'provider' | 'id'>): string {
-  if (replayProvider(p) === 'youtube') return `https://www.youtube-nocookie.com/embed/${p.id}?rel=0`;
+export function replayPartEmbedSrc(p: Pick<ReplayPart, 'provider' | 'id' | 'startAt'>, fromTheBeginning = false): string {
+  if (replayProvider(p) === 'youtube') {
+    const start = p.startAt && !fromTheBeginning ? `&start=${p.startAt}` : '';
+    return `https://www.youtube-nocookie.com/embed/${p.id}?rel=0${start}`;
+  }
   return replayEmbedSrc(p.id);
 }
 

@@ -48,6 +48,12 @@ describe('the recorded festival', () => {
     expect(replayHostName(yt)).toBe('YouTube');
   });
 
+  it('opens a YouTube part at its start second, and at zero when asked', () => {
+    const yt = { provider: 'youtube' as const, id: 'dQw4w9WgXcQ', startAt: 630 };
+    expect(replayPartEmbedSrc(yt)).toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&start=630');
+    expect(replayPartEmbedSrc(yt, true)).toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0');
+  });
+
   it('treats a part with no provider as Twitch, exactly as before', () => {
     const tw: { id: string; provider?: 'twitch' | 'youtube' } = { id: '2890835848' };
     expect(replayProvider(tw)).toBe('twitch');

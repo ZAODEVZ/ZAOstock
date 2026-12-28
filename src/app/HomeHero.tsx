@@ -26,7 +26,7 @@ const FADE_START = 0.32;
 const FADE_END = 0.58;
 
 export function HomeHero({ children }: { children: ReactNode }) {
-  const section = useRef<HTMLElement>(null);
+  const section = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -46,7 +46,17 @@ export function HomeHero({ children }: { children: ReactNode }) {
         im.src = FRAMES[i];
       }
     };
-    preload(0, EAGER);
+    // The flight sits below the fold since 2026-12-28 (it announces the next
+    // edition), so its opening frames wait until the visitor is one screen away.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        preload(0, EAGER);
+      },
+      { rootMargin: '100% 0px' },
+    );
+    if (section.current) near.observe(section.current);
     // Keep a window around wherever the scrub currently is, instead of
     // fetching the whole sequence once the page has loaded. Measured on the
     // built page, iPhone 13, load and wait 10s with NO scrolling: the old
@@ -92,14 +102,17 @@ export function HomeHero({ children }: { children: ReactNode }) {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     update();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      near.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
-    <header ref={section} className={s.hero} id="hero">
+    <div ref={section} className={s.hero}>
       <div className={s.heroSticky}>
         {/* eslint-disable-next-line @next/next/no-img-element -- the src is swapped per frame on scroll */}
-        <img ref={img} className={s.scrubImg} src={FRAMES[0]} alt="A balloon coming down over Franklin Street" />
+        <img ref={img} className={s.scrubImg} src={FRAMES[0]} loading="lazy" alt="A balloon coming down over Franklin Street" />
         <div className={s.vignette} />
         <div className={`${s.dots} ${s.halftone} ${s.anim} ${s.d0}`} />
         <div className={`${s.vtag} ${s.anim} ${s.d1}`}>Downeast&nbsp;Maine</div>
@@ -111,6 +124,6 @@ export function HomeHero({ children }: { children: ReactNode }) {
           <div ref={bar} className={s.progressBar} />
         </div>
       </div>
-    </header>
+    </div>
   );
 }
