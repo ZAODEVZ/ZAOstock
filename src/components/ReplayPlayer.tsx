@@ -10,24 +10,36 @@ const MANY = REPLAY_PARTS.length > 1;
 // are not shown.
 export function ReplayPlayer() {
   const [part, setPart] = useState<number>(DEFAULT_REPLAY_PART);
+  const [whole, setWhole] = useState(false);
   const current = REPLAY_PARTS.find((p) => p.part === part) ?? REPLAY_PARTS[0];
 
   return (
     <div className="rounded-[14px] border-[1.5px] border-gold-500/60 bg-paper-200 p-4 shadow-hard sm:p-6">
       <div className="aspect-video w-full overflow-hidden rounded-[10px] bg-black">
-        <iframe key={current.id} src={replayPartEmbedSrc(current)} className="h-full w-full" allowFullScreen title={current.title} />
+        <iframe key={`${current.id}-${whole}`} src={replayPartEmbedSrc(current, whole)} className="h-full w-full" allowFullScreen title={current.title} />
       </div>
       <p className="m-0 mt-3 text-sm font-bold text-ink-950">
         {MANY ? `${replayPartLabel(current)}: ` : ''}
         {current.window}. {current.length}.
       </p>
+      {current.startAt ? (
+        <p className="m-0 mt-1 text-sm text-ink-secondary">
+          {whole ? 'Playing from the very beginning, before the music.' : 'Opens with the first act on stage.'}{' '}
+          <button type="button" onClick={() => setWhole(!whole)} className="py-2 font-bold text-ink-950 underline">
+            {whole ? 'Go to the first act' : 'From the very beginning'}
+          </button>
+        </p>
+      ) : null}
       {MANY && (
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose a part of the recording">
         {REPLAY_PARTS.map((p) => (
           <button
             key={p.id}
             type="button"
-            onClick={() => setPart(p.part)}
+            onClick={() => {
+              setPart(p.part);
+              setWhole(false);
+            }}
             aria-pressed={p.part === part}
             className={`rounded-pill border-[1.5px] px-[14px] py-[7px] text-sm font-bold ${
               p.part === part ? 'border-red-700 bg-red-700 text-onfill' : 'border-red-700 text-red-700 hover:bg-red-700/10'

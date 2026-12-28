@@ -116,6 +116,8 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 28px rgba(0, 0, 0, 0.48); }
+/* The second button on the balloon picture: cream on a dark fill reads on every frame. */
+.onPhoto { background: rgba(28, 21, 13, 0.72); color: #fff3e0; border: 1.5px solid #fff3e0; box-shadow: none; padding: 14px 30px; }
 .ghost { background: transparent; border: 1.5px solid var(--ember); color: var(--ember); box-shadow: none; padding: 14px 30px; }
 
 /* ---------- sections ---------- */
@@ -123,6 +125,7 @@
 .tint { background: var(--paper); }
 .kicker { display: inline-block; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 800; color: var(--on-accent); background: var(--pine); padding: 6px 14px; border-radius: 3px; margin-bottom: 16px; }
 .title { font-size: clamp(34px, 6vw, 64px); margin: 0 0 20px; line-height: 0.95; }
+.title + .lede { margin-top: 16px; }
 .title em { font-style: normal; color: var(--fireside); }
 /* Fireside on paper is 2.9:1, under the 3:1 floor even at heading size. */
 .tint .title em { color: var(--ember); }
@@ -141,16 +144,23 @@
 }
 @media (max-width: 860px) { .dayWrap { grid-template-columns: 1fr; } .sunBadge { right: 0; } }
 
-/* lineup */
-.lineupWrap { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
-.panel { position: relative; background: #2e2015; min-height: 340px; display: flex; align-items: flex-end; padding: 28px; }
-.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-.fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(20, 14, 8, 0.9) 100%); }
-.panelTxt { position: relative; z-index: 2; color: #fdf3e0; }
-.panelTxt .kicker { background: var(--ember); }
-.panel h3 { font-size: 22px; margin-bottom: 4px; line-height: 1.1; }
-.panel p { font-size: 13.5px; color: #e6d7bb; margin: 0; }
-@media (max-width: 860px) { .lineupWrap { grid-template-columns: 1fr; } }
+/* the acts: real pictures from the stage, first one wide so seven fill the grid */
+.acts { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(6, 1fr); }
+.acts li { grid-column: span 2; }
+.acts li:nth-child(1) { grid-column: span 6; }
+.act { position: relative; display: block; height: 100%; border-radius: 6px; overflow: hidden; color: #fdf3e0; background: #1c150d; text-decoration: none; }
+.act img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.5s ease; }
+.acts li:nth-child(1) img { aspect-ratio: 21 / 9; object-position: 50% 60%; }
+.act:hover img { transform: scale(1.03); }
+.actText { position: absolute; inset: auto 0 0; padding: 60px 18px 14px; display: grid; gap: 2px; background: linear-gradient(180deg, rgba(20, 14, 8, 0), rgba(20, 14, 8, 0.92) 70%); font-size: 14px; line-height: 1.35; }
+.actText strong { font-family: var(--font-oswald), 'Arial Narrow', Impact, sans-serif; font-size: 25px; line-height: 1.1; text-transform: uppercase; }
+@media (max-width: 900px) {
+  .acts { grid-template-columns: repeat(2, 1fr); }
+  .acts li, .acts li:nth-child(1) { grid-column: span 1; }
+  .acts li:nth-child(1) { grid-column: span 2; }
+}
+@media (max-width: 600px) { .acts li, .acts li:nth-child(1) { grid-column: span 2; } .acts li:nth-child(1) img { aspect-ratio: 16 / 9; } }
+@media (prefers-reduced-motion: reduce) { .act img { transition: none; } .act:hover img { transform: none; } }
 
 /* why ellsworth */
 .ellWrap { display: grid; grid-template-columns: 1.1fr 0.9fr; margin-top: 10px; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
