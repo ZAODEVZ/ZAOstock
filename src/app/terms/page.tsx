@@ -49,7 +49,7 @@ export default function TermsPage() {
             Ticket purchases are non-refundable. This is a free, all-ages festival - a paid ticket is a
             Chip in, Friend or Backer contribution to the event, not an admission fee, and admission itself
             never requires one. If something goes wrong with your purchase, email{' '}
-            <a href={`mailto:${SITE.contact}?subject=ZAOstock%20ticket%20question`} className="text-denim-400 hover:text-denim-500 underline underline-offset-4">
+            <a href={`mailto:${SITE.contact}?subject=ZAOstock%20support%20question`} className="text-denim-400 hover:text-denim-500 underline underline-offset-4">
               {SITE.contact}
             </a>{' '}
             and we&apos;ll sort it out.

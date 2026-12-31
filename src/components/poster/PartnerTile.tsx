@@ -1,5 +1,4 @@
 import type { Partner } from '@/content/site';
-import { Badge } from './primitives';
 
 // One partner, one tile. The logo box is height-locked (40px under 960, 48px
 // at 960 and up; docs/marketing/partner-logo-strip-spec.md) so wordmarks and
@@ -45,17 +44,13 @@ export function PartnerLogo({ src, name, className }: { src: string; name: strin
   );
 }
 
-export function PartnerTile({ partner, showComing }: { partner: Partner; showComing?: boolean }) {
+export function PartnerTile({ partner }: { partner: Partner }) {
   const { name, role, logoSrc } = partner;
   return (
     <li className="bg-paper-200 border-[1.5px] border-gold-500/60 rounded-[14px] shadow-hard px-4 py-4 flex flex-col gap-3 list-none">
       {logoSrc ? (
         <div className="h-12 lg:h-14 self-start flex items-center rounded-[8px] bg-onfill px-2">
           <PartnerLogo src={logoSrc} name={name} />
-        </div>
-      ) : showComing ? (
-        <div className="h-10 lg:h-12 flex items-center">
-          <Badge>Logo coming</Badge>
         </div>
       ) : null}
       <div>

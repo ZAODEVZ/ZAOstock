@@ -34,7 +34,7 @@ export default function ContactPage() {
           <h2 className="font-display font-normal text-h3 text-ink-950">Supported the artists?</h2>
           <p className="text-base text-ink-950 leading-relaxed measure">
             For a question about your purchase, email{' '}
-            <a href={`mailto:${SITE.contact}?subject=ZAOstock%20ticket%20question`} className="text-denim-400 hover:text-denim-500 underline underline-offset-4">
+            <a href={`mailto:${SITE.contact}?subject=ZAOstock%20support%20question`} className="text-denim-400 hover:text-denim-500 underline underline-offset-4">
               {SITE.contact}
             </a>
             . The terms the day ran under are on our{' '}

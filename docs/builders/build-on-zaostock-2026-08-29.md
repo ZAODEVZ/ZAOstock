@@ -1,6 +1,6 @@
 # Build on ZAOstock
 
-**For the ZABAL Gamez builder battle of 29 to 30 August, and anyone else who wants to build something the festival can use on 3 October.**
+**For the ZABAL Gamez builder battle of 29 to 30 August, and anyone else who wants to build something the festival could use on 3 October 2026.**
 
 > **UPDATED 2026-09-30.** Money has moved on since this brief: support is
 > $1 / $20 / $50 by card on zaostock.com/tickets, crypto through Giveth. There
@@ -12,7 +12,7 @@
 > is current; anything above it that still reads as a live battle window is
 > the August brief.
 
-ZAOstock is a free, one-day, artist-built music festival on Franklin Street in downtown Ellsworth, Maine, Saturday 3 October 2026. Seven acts played the parklet stage, music from noon until the street clears at six; Black Moon Public House next door hosts its own evening after that. Produced by ZAO Festivals, the events arm of The ZAO. Everything below is real, on disk, and yours to build on.
+ZAOstock 2026 was a free, one-day, artist-built music festival on Franklin Street in downtown Ellsworth, Maine, Saturday 3 October 2026. Seven acts played the parklet stage, music from noon, with the street due to clear at six; Black Moon Public House next door hosted its own evening after that. Produced by ZAO Festivals, the events arm of The ZAO. Everything below is real, on disk, and yours to build on.
 
 ## The loop: build, then call Zaal
 
@@ -23,9 +23,9 @@ You do not need to wait for the closing Space. When you have something to show, 
 - The battle itself trades at https://wavewarz.com
 - Format, judging signals and prizes: https://zabalgamez.com/august
 
-## Five things the festival needs
+## Five things the festival needed
 
-Pick one. Each track lists what already exists, what is missing, and where your build plugs in. None of them is a toy: the thing you build is what runs on 3 October if it works.
+Pick one. Each track lists what already exists, what is missing, and where your build plugs in. None of them is a toy: the thing you build was meant to run on 3 October 2026 if it worked.
 
 ### 1. Organization: help the crew run the day
 
@@ -33,7 +33,7 @@ What exists:
 
 - A team dashboard at https://zaostock.com/team (4-letter code login for the organizing team): members, todos, volunteers, RSVPs, sponsors, notes, activity, budget.
 - Eight "circles" (workgroups anyone can join) at https://zaostock.com/circles. The page exists; its API is failing in production today (a database mismatch, being fixed).
-- Public intake forms that already write to the dashboard: volunteer sign-up (https://zaostock.com/apply), musician submissions (the page is gone, removed 2026-09-01 - the `POST /api/musicians/submit` route below still exists but nothing on the site calls it), ideas (https://zaostock.com/suggest), and the artist rider (https://zaostock.com/musicians/rider).
+- Public intake forms that already write to the dashboard: volunteer sign-up (https://zaostock.com/apply, closed since 4 October 2026), musician submissions (the page is gone, removed 2026-09-01 - the `POST /api/musicians/submit` route below still exists but nothing on the site calls it), ideas (https://zaostock.com/suggest), and the artist rider (https://zaostock.com/musicians/rider).
 - The run of show in five-minute rows, the production plan, the AV spec and the livestream chain, all in the public repo under `docs/plans/` and `docs/av/`.
 
 What is missing: a day-of view. Stage manager, MC, crews and volunteers each need one screen that says what is happening now, what is next, who is where, and what changed. Today that lives in a markdown table.
@@ -44,14 +44,12 @@ Build: a run-of-show board (phone first) that reads the five-minute grid, shows 
 
 What exists:
 
-- RSVP is free and runs on Luma: https://ticket.zaostock.com (redirects to the Luma event).
 - Support tiers: $1 / $20 / $50 by card on https://zaostock.com/tickets (Stripe), and crypto through Giveth. (Until 29 Sep this was a $50 "Pro Ticket" on /donate via PayPal or Giveth; see the note at the top.)
 - The ZAO's standing decision (7 August 2026): Unlock Protocol on Base is the membership rail. The money door stays ZAO-owned; no platform takes a cut between The ZAO and its people. Unlock's DAO team is in the weekly ZAO room.
 
 What is missing: an onchain ticket. Nothing on Unlock exists for ZAOstock yet.
 
-Build: an Unlock lock on Base for the Pro Ticket (and, if you like, a free key for the plain RSVP as proof of attendance), a checkout that lands on the donate page, and a key-holder view: your name on the credit list, your perks, your day-of QR. Keep the festival page words plain: "Pro Ticket", "your ticket", never the protocol's name on the attendee-facing surface.
-
+Build: an Unlock lock on Base for the Pro Ticket (and, if you like, a free key for the plain RSVP as proof of attendance), a checkout that lands on the donate page, and a key-holder view: your name on the credit list, your perks, your day-of QR.
 ### 3. Decentraland, with Quan
 
 What exists:
@@ -62,7 +60,7 @@ What exists:
 
 What is missing: any ZAOstock presence in Decentraland.
 
-Build: a Decentraland scene of the parklet stage that plays the 3 October stream on the big screen, carries the partner banner and the mark, and gives the online 1,000 a place to stand together. The mark and the partner logos are in the press kit below.
+Build: a Decentraland scene of the parklet stage that plays the 3 October stream on the big screen, carries the partner banner and the mark, and gives people online a place to stand together. The mark and the partner logos are in the press kit below.
 
 ### 4. A WaveWarZ front end for the event
 
@@ -83,7 +81,7 @@ What exists:
 - poidhz, The ZAO's POIDH bounty operation: https://github.com/bettercallzaal/poidhz (public; rounds, judging pages, leaderboard, a fork-ready `org.config.json`). Iman runs the rounds.
 - The last round ran on WaveWarZ Twitch clips, https://poidh.xyz/base/bounty/1330, and closed on Sunday 30 August, winner by POIDH consensus vote. Nothing is open right now.
 - The ZAO's payout path for contributors is x402 over POIDH (same 7 August decision as track 2).
-- Volunteer roles for 3 October: setup, check-in, stage crew, content, teardown (https://zaostock.com/apply).
+- Volunteer sign-up for ZAOstock 2027: https://zaostock.com/volunteer.
 
 What is missing: a board where festival tasks are bounties with proof. Today tasks live in the team dashboard and get done by whoever is asked.
 
@@ -96,8 +94,7 @@ Build: a ZAOstock collaboration board on POIDH: each open task (a photo set of e
 | Date | Saturday 3 October 2026 |
 | Where | Franklin Street Parklet, Ellsworth, Maine; Black Moon Public House next door from six |
 | Cost | Free. Optional support at $1, $20 or $50 on /tickets |
-| Music | Seven acts played, noon to six, one stage. The street clears at six. Black Moon next door hosts its own evening after that, on their stage and their licence |
-| Expected | 200 to 250 in person, about 1,000 online |
+| Music | Seven acts played, noon to six, one stage. The street was due to clear at six. Black Moon next door hosted its own evening after that, on their stage and their licence |
 | Lineup | All seven are public: The Crown Vics, OPEN X, Grass Rug, Michael Anderson, DCoop, LyonsDen, Tom Fellenz. Running order at https://zaostock.com/program. There is no reveal date |
 | Set times | **Not public, and not in any API.** The order is public, the clock is not. Each act reads its own time on its own backstage page. If you are building anything that shows a schedule, build it around the order |
 | Partners | City of Ellsworth, Black Moon Public House, Star 97.7, Wallace Events, WaveWarZ, COC Concertz, Bomb Squad, WE THE MEDIA, Heart of Ellsworth |
@@ -127,4 +124,4 @@ Where to read more: https://zaostock.com/llms.txt (the whole site in one text fi
 
 ## How to hand it back
 
-Open a pull request to the site repo, or link your own repo and a live URL. Then reach Zaal: he opens the Space, you show it on the stream, and if it runs, it runs on 3 October.
+Open a pull request to the site repo, or link your own repo and a live URL. Then reach Zaal: he opens the Space, you show it on the stream.

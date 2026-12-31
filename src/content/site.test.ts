@@ -144,15 +144,14 @@ describe('SITE facts', () => {
 // same live check: no invented ZAOstock-branded handle exists, TikTok is
 // flagged stale on the socials map, and no ZAO account was found on
 // Bluesky, Reddit, Threads or Lens.
-describe('SOCIALS - only the six verified estate channels', () => {
+describe('SOCIALS - only the five verified estate channels', () => {
   // Telegram removed 2026-09-29 on Zaal's word; it is no longer public.
-  it('lists exactly these six platforms, no more, no fewer', () => {
+  it('lists exactly these five platforms, no more, no fewer', () => {
     expect(SOCIALS.map((s) => s.platform)).toEqual([
       'X',
       'Instagram',
       'YouTube',
       'Facebook',
-      'Facebook Event',
       'Discord',
     ]);
   });
@@ -163,7 +162,6 @@ describe('SOCIALS - only the six verified estate channels', () => {
     expect(byPlatform.Instagram).toBe('https://instagram.com/zaofestivals/');
     expect(byPlatform.YouTube).toBe('https://youtube.com/@thezaodao');
     expect(byPlatform.Facebook).toBe('https://facebook.com/zaofestivals');
-    expect(byPlatform['Facebook Event']).toBe('https://facebook.com/events/28051455107809318');
     expect(byPlatform.Discord).toBe('https://discord.com/invite/ACJyYQH3BE');
     expect(byPlatform.Telegram).toBeUndefined();
   });

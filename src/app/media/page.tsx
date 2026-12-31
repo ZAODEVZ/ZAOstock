@@ -25,6 +25,7 @@ import { replayPartsPhrase } from '@/content/replay';
 export const dynamic = 'force-dynamic';
 
 const TITLE = 'Media and socials';
+const ARCHIVE = 'Before the day (archive, Sep to Oct 2026)';
 const DESCRIPTION = `Press coverage of ZAOstock and where to follow all ${LINEUP_NAMES.length} acts on the ${FESTIVAL.dateLabel} bill in ${FESTIVAL.city}.`;
 
 export const metadata: Metadata = {
@@ -63,7 +64,7 @@ export default async function MediaPage() {
       </Section>
 
       <Section>
-        <Eyebrow className="mb-3">In the press</Eyebrow>
+        <Eyebrow className="mb-3">{ARCHIVE} · In the press</Eyebrow>
         <div className="grid grid-cols-1 gap-4 max-w-[760px]">
           {PRESS.map((p) => (
             <Card key={p.url}>
@@ -82,7 +83,7 @@ export default async function MediaPage() {
       </Section>
 
       <Section>
-        <Eyebrow className="mb-3">On the radio</Eyebrow>
+        <Eyebrow className="mb-3">{ARCHIVE} · On the radio</Eyebrow>
         <p className="text-sm text-ink-secondary m-0 mb-3 max-w-[760px]">
           With thanks to{' '}
           <a href={STAR_977_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-ink-950 underline hover:no-underline">
@@ -142,7 +143,7 @@ export default async function MediaPage() {
       </Section>
 
       <Section>
-        <Eyebrow className="mb-3">From The ZAO&apos;s newsletter</Eyebrow>
+        <Eyebrow className="mb-3">{ARCHIVE} · From The ZAO&apos;s newsletter</Eyebrow>
         <ul className="list-none m-0 p-0 space-y-2 max-w-[760px]">
           {NEWSLETTER.map((m) => (
             <li key={m.url} className="text-sm">
